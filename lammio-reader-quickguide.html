@@ -51,7 +51,7 @@
 
 <h2 tabindex="-1" id="import">1. Importing books into the local library</h2>
 
-<p>The bottom of the library screen has a row of buttons. In local mode, the first two are import buttons: <strong>Import from files</strong> and <strong>Import via Wi-Fi</strong>. Alongside these, you can also import a book straight from another app using the iPhone share sheet. All three ways end up in the same place: the book is added to the device's own library.</p>
+<p>The bottom of the library screen has a row of buttons. In local mode, the first two are import buttons: <strong>Import from files</strong> and <strong>Import via Wi-Fi</strong>. Alongside these, you can also import a book straight from another app using the iPhone share sheet.</p>
 
 <p>Supported file types are a DAISY book as a ZIP archive, audio files (MP3, M4A and MP4, for example Voice Memos recordings), EPUB, PDF, Word documents (.docx), and plain text files (.txt). The contents of a ZIP archive are detected automatically, so both audio books and text-based DAISY books go through the same route.</p>
 
@@ -79,16 +79,11 @@
 
 <p>You can also import a book directly from another app using the iPhone share sheet, for example from the Files app or an email attachment. This works well when the file is already on the phone and doesn't need to be transferred from a computer first.</p>
 
-<ol>
-  <li>Find the file (ZIP, MP3, M4A, MP4, EPUB, PDF, .docx, or .txt) in, for example, the Files app or an email message.</li>
-  <li>Open the file's share menu (the Share button, or with VoiceOver often the "Share" action after a double tap, or a long press).</li>
-  <li>Choose <strong>Lammio Reader</strong> from the share sheet.</li>
-  <li>The app opens and imports the book into the library automatically, the same way as when importing through the file picker.</li>
-</ol>
-
 <h3>Deleting a book</h3>
 
-<p>Deleting means the book is removed from the phone entirely. It isn't moved to a trash folder and you aren't asked to confirm, so you'll need to import it again if you want it back.</p>
+<p>Deleting means the book is removed from the phone entirely. It isn't moved to a trash folder, so you'll need to import it again if you want it back.</p>
+
+<p>Before deleting, the app asks for confirmation: "Do you want to delete the publication …?". You can turn the confirmation off under <strong>Settings &gt; Player &gt; Ask before deleting a publication</strong>. The setting is on by default, and it also applies to returning a loan to a DAISY Online service.</p>
 
 <p>You can delete a single book in two ways, depending on whether you use VoiceOver.</p>
 
@@ -99,16 +94,16 @@
 <ol>
   <li>Move to the book you want to delete in the library list. VoiceOver reads the book's title and details.</li>
   <li>Swipe up or down with one finger. VoiceOver says <strong>Delete from library</strong>.</li>
-  <li>Double-tap. The book is deleted immediately.</li>
+  <li>Double-tap. The app asks for confirmation, and the book is deleted once you confirm.</li>
 </ol>
 
-<p>For now there's only one action, so a vertical swipe always lands on the same option. Make sure you're on the right book before double-tapping: there's no confirmation, and the deletion can't be undone.</p>
+<p>If you have turned the confirmation off in settings, the book is deleted right away on the double-tap and the deletion can't be undone. In that case, check the book's title before double-tapping.</p>
 
 <p>The three-dot button at the end of the row is deliberately hidden from VoiceOver, since deletion is already available as a vertical swipe.</p>
 
 <h4>Without VoiceOver: the menu at the end of the row</h4>
 
-<p>Each book row ends with a three-dot button that opens a menu. The menu has one entry, <strong>Delete from library</strong>. Choosing it deletes the book right away.</p>
+<p>Each book row ends with a three-dot button that opens a menu. The menu has one entry, <strong>Delete from library</strong>. Choosing it deletes the book once you confirm.</p>
 
 <h4>Deleting several books at once</h4>
 
@@ -117,10 +112,10 @@
 <ol>
   <li>In selection mode, every book row is a switch. VoiceOver reads the book's title and the switch's state, and a double-tap selects the book or clears the selection.</li>
   <li>The screen title continuously shows how many books are currently selected.</li>
-  <li>At the bottom is a delete button that removes every selected book. It only becomes available once at least one book is selected.</li>
+  <li>At the bottom is a delete button that removes every selected book after confirmation. It only becomes available once at least one book is selected.</li>
 </ol>
 
-<p>Selection mode is closed from the same top-left button, which now reads <strong>Done</strong>. Closing it doesn't delete anything — simply leaving selection mode just forgets the selection.</p>
+<p>Selection mode is closed from the same top-left button, which now reads <strong>Done</strong>.</p>
 
 <h2 tabindex="-1" id="switch">2. Switching between the local library and DAISY Online</h2>
 
@@ -154,8 +149,6 @@
 
 <p>Fill in the username and password as usual, then optionally choose <strong>Test connection</strong> to make sure the details work before saving. <strong>Save</strong> is only available once every field has a valid value.</p>
 
-<p>Once a service you've added this way is saved, it also appears in the Service picker the next time you add a service — so if you ever need to add a second account for the same library, you can pick it by name without typing the address again.</p>
-
 <h2 tabindex="-1" id="seek">3. Long-pressing a seek button</h2>
 
 <p>At the bottom of the player, on either side of the play button, are the seek buttons: back on the left, forward on the right. They have two different behaviours.</p>
@@ -172,7 +165,7 @@
 
 <p>When you let go, the player jumps that many minutes in the button's direction — whichever number you last heard. So if you hold the forward button, hear the numbers up to ten, and let go, the book moves forward by ten minutes. The numbers are spoken as plain digits with no unit, since the unit is always minutes.</p>
 
-<p>The list stops at 60, so the longest possible jump from a single press is one hour. Lifting your finger before the first number does nothing, and a tap that follows a long press won't accidentally trigger a normal seek.</p>
+<p>The list stops at 60, so the longest possible jump from a single press is one hour.</p>
 
 <p>With VoiceOver the gesture is <strong>double-tap and hold</strong>: tap twice and leave your finger on the screen after the second tap. This works in both the audio player and the text-to-speech player, and behaves the same way in both directions.</p>
 
@@ -182,7 +175,7 @@
 
 <p>Above the play button are two controls side by side: navigation level on the left, speed on the right. To a screen reader they're adjustable elements, so you change the value by swiping up and down. Plus and minus buttons are also visible on screen.</p>
 
-<p>The speed control also has a shortcut. A <strong>long press on the control</strong> — double-tap and hold with VoiceOver — jumps the speed straight to whatever value you've set as the shortcut in settings. The new speed is announced out loud right away, since a value change otherwise isn't reliably reported to a screen reader. The control's screen-reader hint reminds you of this gesture.</p>
+<p>The speed control also has a shortcut. A <strong>long press on the control</strong> — double-tap and hold with VoiceOver — jumps the speed straight to whatever value you've set as the shortcut in settings.</p>
 
 <p>The shortcut is meant for stepping away from normal listening speed briefly — for example to skim through a passage quickly and then step back down gradually. It's a separate setting from the default speed, which sets what speed a book starts at.</p>
 
@@ -203,7 +196,7 @@
 
 <h3>Language</h3>
 
-<p>Languages are shown in the list under their own names.</p>
+<p>The first option in the list is System default, which makes the app follow the phone's language. The other languages are shown in the list under their own names. You make the choice in a dialog, and it applies to the whole app's interface right away.</p>
 
 <h3>Text to speech</h3>
 
@@ -223,7 +216,7 @@
   <dd>The speech rate the player jumps to on a long press of the control. See section 4.</dd>
 
   <dt>Pause between sentences</dt>
-  <dd>Adds a brief silence after every sentence. Options range from Off to 0.2–1.0 seconds in tenth-of-a-second steps. Especially useful at fast speech rates.</dd>
+  <dd>Adds a brief silence after every sentence. Options range from Off to 0.2–1.0 seconds in tenth-of-a-second steps.</dd>
 </dl>
 
 <h3>Player</h3>
@@ -232,7 +225,7 @@
 
 <dl>
   <dt>Text player navigation level</dt>
-  <dd>The level a text-based book opens at: 30 s, Sentence, Heading, or Page.</dd>
+  <dd>The level a text-based book opens at: 30 s, Sentence, Heading, Page, or All.</dd>
 
   <dt>Audio player navigation level</dt>
   <dd>The level an audio book opens at: 30 s, Level 1, Level 2, Level 3, or All.</dd>
@@ -254,6 +247,9 @@
 
   <dt>Sleep timer</dt>
   <dd>How long the sleep timer runs for when you long-press the play button. Options: 15, 30, 45, or 60 minutes. While the timer is running, the bottom-left corner of the player shows the time left and a button to cancel it.</dd>
+
+  <dt>Ask before deleting a publication</dt>
+  <dd>A switch, on by default. The app asks for confirmation before a publication is deleted from the library or a loan is returned to a DAISY Online service. When the switch is off, deletions and returns happen right away.</dd>
 </dl>
 
 <h3>About the app</h3>

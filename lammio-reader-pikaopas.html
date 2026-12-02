@@ -51,7 +51,7 @@
 
 <h2 tabindex="-1" id="import">1. Kirjojen tuonti paikalliseen kirjastoon</h2>
 
-<p>Kirjastonäytön alareunassa on painikerivi. Paikallisessa tilassa sen kaksi ensimmäistä painiketta ovat tuontipainikkeita: <strong>Tuo tiedostoista</strong> ja <strong>Tuo Wi-Fin kautta</strong>. Näiden lisäksi kirjan voi tuoda myös iPhonen jakovalikon kautta suoraan toisesta sovelluksesta. Kaikki kolme tapaa päätyvät samaan lopputulokseen, eli kirja siirtyy laitteen omaan kirjastoon.</p>
+<p>Kirjastonäytön alareunassa on painikerivi. Paikallisessa tilassa sen kaksi ensimmäistä painiketta ovat tuontipainikkeita: <strong>Tuo tiedostoista</strong> ja <strong>Tuo Wi-Fin kautta</strong>. Näiden lisäksi kirjan voi tuoda myös iPhonen jakovalikon kautta suoraan toisesta sovelluksesta.</p>
 
 <p>Tuettuja tiedostotyyppejä ovat DAISY-kirja ZIP-pakettina, äänitiedostot (MP3, M4A ja MP4, esimerkiksi Sanelimen äänitteet), EPUB, PDF, Word-tiedosto (.docx) ja tekstitiedosto (.txt). ZIP-paketin sisältö tunnistetaan automaattisesti, eli sekä äänikirjat että tekstipohjaiset DAISY-kirjat menevät samaa reittiä.</p>
 
@@ -79,16 +79,11 @@
 
 <p>Kirjan voi tuoda myös suoraan toisesta sovelluksesta iPhonen jakovalikolla, esimerkiksi Tiedostot-sovelluksesta tai sähköpostin liitetiedostosta. Tämä sopii hyvin silloin, kun tiedosto on jo puhelimella eikä sitä tarvitse ensin siirtää tietokoneelta.</p>
 
-<ol>
-  <li>Etsi tiedosto (ZIP, MP3, M4A, MP4, EPUB, PDF, .docx tai .txt) esimerkiksi Tiedostot-sovelluksesta tai sähköpostiviestistä.</li>
-  <li>Avaa tiedoston jakovalikko (Jaa-painike, VoiceOverilla usein kaksoisnapautuksen jälkeinen "Jaa"-toiminto tai pitkä painallus).</li>
-  <li>Valitse jakovalikosta <strong>Lammio Reader</strong>.</li>
-  <li>Sovellus avautuu ja tuo kirjan kirjastoon automaattisesti, samalla tavalla kuin tiedostonvalitsimen kautta tuotuna.</li>
-</ol>
-
 <h3>Kirjan poistaminen</h3>
 
-<p>Poistaminen tarkoittaa, että kirja poistetaan puhelimesta kokonaan. Sitä ei siirretä roskakoriin eikä poistoa kysytä varmistukseksi, joten kirja on tuotava uudelleen, jos sen haluaa takaisin.</p>
+<p>Poistaminen tarkoittaa, että kirja poistetaan puhelimesta kokonaan. Sitä ei siirretä roskakoriin, joten kirja on tuotava uudelleen, jos sen haluaa takaisin.</p>
+
+<p>Ennen poistoa sovellus kysyy vahvistusta: "Haluatko poistaa julkaisun …?". Vahvistuksen voi ottaa pois käytöstä kohdasta <strong>Asetukset &gt; Soitin &gt; Kysy vahvistusta julkaisua poistettaessa</strong>. Asetus on oletuksena päällä, ja se koskee myös lainan palauttamista DAISY Online -palveluun.</p>
 
 <p>Yksittäisen kirjan voi poistaa kahdella tavalla riippuen siitä, käytätkö VoiceOveria.</p>
 
@@ -99,28 +94,28 @@
 <ol>
   <li>Siirry kirjastolistassa sen kirjan kohdalle, jonka haluat poistaa. VoiceOver lukee kirjan nimen ja tiedot.</li>
   <li>Pyyhkäise yhdellä sormella ylös tai alas. VoiceOver sanoo <strong>Poista kirjastosta</strong>.</li>
-  <li>Kaksoisnapauta. Kirja poistetaan välittömästi.</li>
+  <li>Kaksoisnapauta. Sovellus kysyy vahvistusta, ja kirja poistetaan, kun vahvistat poiston.</li>
 </ol>
 
-<p>Toimintoja on toistaiseksi vain yksi, joten pystypyyhkäisy palaa aina samaan vaihtoehtoon. Varmista siis kirjan nimi ennen kaksoisnapautusta: vahvistusta ei kysytä, eikä poistoa voi perua.</p>
+<p>Jos olet ottanut vahvistuksen pois käytöstä asetuksista, kirja poistetaan heti kaksoisnapautuksella eikä poistoa voi perua. Varmista silloin kirjan nimi ennen kaksoisnapautusta.</p>
 
 <p>Rivin lopussa oleva kolmen pisteen painike on tarkoituksella piilotettu VoiceOverilta, koska poisto on jo saatavilla pystypyyhkäisynä.</p>
 
 <h4>Ilman VoiceOveria: rivin lopun valikko</h4>
 
-<p>Jokaisen kirjarivin lopussa on kolmen pisteen painike, joka avaa valikon. Valikossa on yksi kohta, <strong>Poista kirjastosta</strong>. Sen valitseminen poistaa kirjan heti.</p>
+<p>Jokaisen kirjarivin lopussa on kolmen pisteen painike, joka avaa valikon. Valikossa on yksi kohta, <strong>Poista kirjastosta</strong>. Sen valitseminen poistaa kirjan, kun vahvistat poiston.</p>
 
 <h4>Usean kirjan poistaminen kerralla</h4>
 
 <p>Valintatila avataan kirjastonäytön vasemman yläkulman <strong>Muokkaa</strong>-painikkeesta.</p>
 
 <ol>
-  <li>Valintatilassa jokainen kirjarivi on kytkin. VoiceOver lukee kirjan nimen ja kytkimen tilan, ja kaksoisnapautus valitsee kirjan tai poistaa valinnan.</li>
+  <li>Valintatilassa jokainen kirjarivi on vaihtopainike. VoiceOver lukee kirjan nimen ja vaihtopainikkeen tilan, ja kaksoisnapautus valitsee kirjan tai poistaa valinnan.</li>
   <li>Näytön otsikko kertoo koko ajan, montako kirjaa on valittuna.</li>
-  <li>Alareunassa on poistopainike, joka poistaa kaikki valitut kirjat. Se on käytettävissä vasta kun vähintään yksi kirja on valittuna.</li>
+  <li>Alareunassa on poistopainike, joka poistaa kaikki valitut kirjat vahvistuksen jälkeen. Se on käytettävissä vasta kun vähintään yksi kirja on valittuna.</li>
 </ol>
 
-<p>Valintatila suljetaan samasta yläkulman painikkeesta, jossa lukee nyt <strong>Valmis</strong>. Sulkeminen ei poista mitään, vaan pelkkä poistuminen valintatilasta unohtaa valinnat.</p>
+<p>Valintatila suljetaan samasta yläkulman painikkeesta, jossa lukee nyt <strong>Valmis</strong>.</p>
 
 <h2 tabindex="-1" id="switch">2. Vaihto paikallisen kirjaston ja DAISY Onlinen välillä</h2>
 
@@ -149,12 +144,10 @@
   <dd>Mikä tahansa itse valitsemasi nimi. Sitä käytetään vain palvelun tunnistamiseen omassa listassasi, esimerkiksi DAISY Online -näytöllä ja poiston vahvistuksessa.</dd>
 
   <dt>Palvelun osoite</dt>
-  <dd>DAISY Online -palvelun täydellinen verkko-osoite, jonka saat palveluntarjoajalta. Osoite on kirjoitettava kokonaan.</dd>
+  <dd>DAISY Online -palvelun täydellinen verkko-osoite, joka sinun on kysyttävä palveluntarjoajalta. Osoite on kirjoitettava kokonaan.</dd>
 </dl>
 
 <p>Täytä käyttäjätunnus ja salasana tavalliseen tapaan. Voit halutessasi valita <strong>Testaa yhteys</strong> ja varmistaa, että tiedot toimivat ennen tallentamista. <strong>Tallenna</strong> on käytettävissä vasta, kun jokaisessa kentässä on kelvollinen arvo.</p>
-
-<p>Kun tällä tavalla lisätty palvelu on tallennettu, se näkyy myös Palvelu-valitsimessa, kun seuraavan kerran lisäät palvelua. Jos siis joskus tarvitset toisen tunnuksen samaan kirjastoon, voit valita palvelun nimellä kirjoittamatta osoitetta uudelleen.</p>
 
 <h2 tabindex="-1" id="seek">3. Kelauspainikkeen pitkä painallus</h2>
 
@@ -162,7 +155,7 @@
 
 <h3>Lyhyt napautus</h3>
 
-<p>Napautus siirtää navigointitason mukaisesti, eli joko 30 sekuntia tai seuraavaan tai edelliseen otsikkoon valitulla tasolla. Painikkeen ruudunlukijanimi kertoo, kumpi on käytössä, joten sen voi tarkistaa koskettamalla painiketta.</p>
+<p>Napautus siirtää navigointitason mukaisesti, eli joko 30 sekuntia tai seuraavaan tai edelliseen otsikkoon valitulla tasolla. Painikkeen ruudunlukijanimi kertoo, mikä navigointitaso on käytössä, joten sen voi tarkistaa koskettamalla painiketta.</p>
 
 <h3>Pitkä painallus: minuuttihyppy</h3>
 
@@ -172,9 +165,9 @@
 
 <p>Kun päästät irti, soitin hyppää viimeksi kuullun luvun verran minuutteja painikkeen suuntaan. Jos siis pidät eteenpäin-painiketta ja kuulet luvut yhteen kymmeneen asti ja päästät irti, kirja siirtyy kymmenen minuuttia eteenpäin. Luvut sanotaan pelkkinä numeroina ilman yksikköä, koska yksikkö on aina minuutti.</p>
 
-<p>Luettelo pysähtyy lukuun 60, joten yhdellä painalluksella pisin mahdollinen hyppy on tunti. Sormen nostaminen ennen ensimmäistä lukua ei tee mitään, ja pitkän painalluksen jälkeen tuleva napautus ei laukaise vahingossa tavallista kelausta.</p>
+<p>Luettelo pysähtyy lukuun 60, joten yhdellä painalluksella pisin mahdollinen hyppy on tunti.</p>
 
-<p>VoiceOverilla ele on <strong>kaksoisnapauta ja pidä</strong>: napauta kahdesti ja jätä sormi näytölle toisen napautuksen jälkeen. Toiminto on käytettävissä sekä äänikirjasoittimessa että puhesynteesisoittimessa, ja se toimii samoin molempiin suuntiin.</p>
+<p>VoiceOverilla ele on <strong>kaksoisnapauta ja pidä</strong>: napauta kahdesti ja jätä sormi näytölle toisen napautuksen jälkeen. Toiminto on käytettävissä sekä äänikirjasoittimessa että tekstisoittimessa, ja se toimii samoin molempiin suuntiin.</p>
 
 <p>Huomaa, että pitkä painallus tarkoittaa eri asiaa keskellä olevassa toistopainikkeessa: siellä se käynnistää tai pysäyttää uniajastimen.</p>
 
@@ -182,7 +175,7 @@
 
 <p>Toista-painikkeen yläpuolella on kaksi säädintä vierekkäin: vasemmalla navigointitaso ja oikealla nopeus. Ruudunlukijalle ne ovat säädettäviä elementtejä eli arvoa muutetaan pyyhkäisemällä ylös ja alas. Näkyvissä ovat myös plus- ja miinuspainikkeet.</p>
 
-<p>Nopeussäätimellä on lisäksi pikavalinta. <strong>Pitkä painallus säätimen päällä</strong> — VoiceOverilla kaksoisnapauta ja pidä — vaihtaa nopeuden kerralla siihen arvoon, joka on asetuksissa määritelty pikavalinnaksi. Uusi nopeus sanotaan ääneen heti, koska arvon muutos ei muuten välity ruudunlukijalle luotettavasti. Säätimen ruudunlukijavihje muistuttaa tästä eleestä.</p>
+<p>Nopeussäätimellä on lisäksi pikavalinta. <strong>Pitkä painallus säätimen päällä</strong> — VoiceOverilla kaksoisnapauta ja pidä — vaihtaa nopeuden kerralla siihen arvoon, joka on asetuksissa määritelty pikavalinnaksi.</p>
 
 <p>Pikavalinta on tarkoitettu kesken kuuntelun tehtävään poikkeamaan, esimerkiksi kun haluat selata kohdan nopeasti läpi ja palata sitten portaittain takaisin. Se on eri asetus kuin oletusnopeus, joka määrää millä nopeudella kirja aloitetaan.</p>
 
@@ -214,7 +207,7 @@
   <dd>Selaa laitteeseen asennettuja ääniä. Luettelossa ovat kaikki laitteen äänet kielen mukaan järjestettyinä, ja kunkin äänen nimen perässä on kielitunniste. Jos avaat asetukset kesken kirjan, otsikkona lukee <strong>Tämän kirjan syntetisaattori</strong>, ja valinta koskee vain avointa kirjaa. Ilman avointa kirjaa muutat yleistä oletusta.</dd>
 
   <dt>Valitse syntetisaattori kirjan kielen mukaan</dt>
-  <dd>Kytkin. Päällä ollessaan sovellus valitsee äänen kirjan kielen perusteella, jolloin vieraskielinen kirja ei tule luetuksi suomenkielisellä äänellä.</dd>
+  <dd>Vaihtopainike. Päällä ollessaan sovellus valitsee äänen kirjan kielen perusteella, jolloin vieraskielinen kirja ei tule luetuksi suomenkielisellä äänellä.</dd>
 
   <dt>Oletuspuhenopeus</dt>
   <dd>Nopeus, jolla kirja aloitetaan. Käytetään kunnes asetat kirjalle oman nopeuden.</dd>
@@ -223,36 +216,21 @@
   <dd>Puhenopeus, johon soitin hyppää säätimen pitkällä painalluksella. Katso kohta 4.</dd>
 
   <dt>Lausetauko</dt>
-  <dd>Lisää lyhyen hiljaisuuden jokaisen lauseen jälkeen. Vaihtoehdot ovat Pois ja 0,2 sekunnista 1,0 sekuntiin kymmenesosasekunnin portain. Hyödyllinen erityisesti nopealla puhenopeudella.</dd>
+  <dd>Lisää lyhyen hiljaisuuden jokaisen lauseen jälkeen. Vaihtoehdot ovat Pois ja 0,2 sekunnista 1,0 sekuntiin kymmenesosasekunnin portain.</dd>
 </dl>
 
 <h4>Ville-ääni</h4>
 
-<p>Lammio Readerissa on oma suomenkielinen ääni, Ville. Se on mukana sovelluksessa valmiina, eikä sitä tarvitse ladata erikseen. Ville löytyy ääniluettelosta nimellä <strong>Ville (fi-FI)</strong>. Se ei tule käyttöön itsestään, vaan se otetaan käyttöön valitsemalla se luettelosta.</p>
-
-<p>Villen vahvuudet:</p>
+<p>Lammio Readerissa on oma suomenkielinen ääni, Ville. Se on mukana sovelluksessa valmiina, eikä sitä tarvitse ladata erikseen. Ville löytyy ääniluettelosta nimellä <strong>Ville (fi-FI)</strong>.</p>
 
 <ul>
-  <li>Ville kuulostaa luonnollisemmalta kuin perinteiset koneäänet. Puhe on luontevaa ja lähellä ihmisen ääntä.</li>
-  <li>Ville toimii ilman verkkoyhteyttä, esimerkiksi lentokoneessa tai mökillä.</li>
-  <li>Ääni on sama kaikissa iPhoneissa. Se ei riipu siitä, mitä ääniä puhelimeen on ladattu.</li>
-  <li>Ville lukee numerot, päivämäärät, kellonajat ja yleisimmät lyhenteet suomeksi, esimerkiksi "esim." luetaan "esimerkiksi" ja "klo 14.30" luetaan "kello neljätoista kolmekymmentä".</li>
-  <li>Puhenopeutta voi säätää koko alueella hitaasta nopeaan.</li>
-</ul>
-
-<p>Villen rajoitukset:</p>
-
-<ul>
-  <li>Suurilla puhenopeuksilla Ville ei ole yhtä tarkka kuin perinteiset koneäänet eli ääni alkaa rikkoutua selvästi jo yli 65% puhenopeudella. Jos kuuntelet tekstiä hyvin nopeasti, perinteinen koneääni voi olla selkeämpi.</li>
-  <li>Ville osaa vain suomea. Vieraskieliset sanat ja nimet se lukee suomalaisittain, joten esimerkiksi englanninkielistä kirjaa sillä ei kannata kuunnella.</li>
-  <li>Numerot luetaan perusmuodossa. Esimerkiksi "3. luvussa" luetaan "kolme luvussa" eikä "kolmannessa luvussa".</li>
-  <li>Painotus ja sävy eivät aina osu kohdalleen samalla tavalla kuin ihmisen lukemana, erityisesti kysymyksissä ja harvinaisissa sanoissa.</li>
   <li>Ville toimii vain Lammio Readerissa. VoiceOver ja muut sovellukset eivät voi käyttää sitä.</li>
-  <li>Kun avaat kirjan Ville-äänellä, ensimmäinen lause voi alkaa pienen hetken viiveellä, koska ääni otetaan ensin käyttöön.</li>
-  <li>Ville kuluttaa enemmän akkua kuin perinteiset koneäänet. Ville tekee puheen itse puhelimessa samalla, kun kuuntelet. Puhelin laskee jokaisen lauseen äänen tekoälyn avulla, ja se on raskasta työtä puhelimen suorittimelle. Mitä enemmän puhelin tekee työtä, sitä enemmän se käyttää virtaa. Perinteiset koneäänet tuottavat puheen paljon kevyemmin. Jos kuuntelet pitkään ilman mahdollisuutta ladata puhelinta, perinteinen koneääni säästää akkua.</li>
+  <li>Ville kuluttaa enemmän akkua kuin puhelimen omat äänet, koska puhelin joutuu tekemään enemmän työtä tuottaakseen Villen puheen. Jos kuuntelet pitkään etkä voi ladata puhelinta välillä, valitse puhelimen oma ääni, niin akku kestää pidempään.</li>
 </ul>
 
-<p>Ville on parhaimmillaan pitkässä suomenkielisessä tekstissä, kuten romaaneissa, tietokirjoissa, artikkeleissa sekä suomenkielisissä PDF- ja Word-tiedostoissa. Jos luet vieraskielisiä kirjoja, valitse <strong>Valitse syntetisaattori kirjan kielen mukaan</strong> -kytkin päälle. Silloin vieraskielinen kirja luetaan puhelimen omalla, kirjan kielen mukaisella äänellä, jos kirjassa on tieto sen kielestä ja puhelimessa on kyseisen kielen ääni. Suomenkieliset kirjat luetaan edelleen Villellä.</p>
+<p>Jos luet myös muunkielisiä kirjoja, laita päälle vaihtopainike <strong>Valitse syntetisaattori kirjan kielen mukaan</strong>. Se löytyy kohdasta <strong>Asetukset &gt; Puhesynteesi</strong>. Kun vaihtopainike on päällä, esimerkiksi englanninkielinen kirja luetaan puhelimen englanninkielisellä äänellä, ja suomenkieliset kirjat luetaan edelleen Villellä.</p>
+
+<p>Tämä toimii, kun kirjaan on merkitty sen kieli ja puhelimeen on asennettu sen kielen ääni.</p>
 
 <h3>Soitin</h3>
 
@@ -260,7 +238,7 @@
 
 <dl>
   <dt>Tekstisoittimen navigointitaso</dt>
-  <dd>Millä tasolla tekstipohjainen kirja avautuu: 30 s, Virke, Otsikko tai Sivu.</dd>
+  <dd>Millä tasolla tekstipohjainen kirja avautuu: 30 s, Virke, Otsikko, Sivu tai Kaikki.</dd>
 
   <dt>Äänisoittimen navigointitaso</dt>
   <dd>Millä tasolla äänikirja avautuu: 30 s, Taso 1, Taso 2, Taso 3 tai Kaikki.</dd>
@@ -282,6 +260,9 @@
 
   <dt>Uniajastimen oletusaika</dt>
   <dd>Kuinka kauan uniajastin käy, kun painat toistopainiketta pitkään. Vaihtoehdot: 15, 30, 45 tai 60 minuuttia. Ajastimen ollessa käynnissä soittimen vasemmassa alakulmassa näkyy jäljellä oleva aika ja painike sen peruuttamiseen.</dd>
+
+  <dt>Kysy vahvistusta julkaisua poistettaessa</dt>
+  <dd>Vaihtopainike, oletuksena päällä. Sovellus kysyy vahvistusta ennen kuin julkaisu poistetaan kirjastosta tai laina palautetaan DAISY Online -palveluun. Kun vaihtopainike on pois päältä, poisto ja palautus tehdään heti.</dd>
 </dl>
 
 <h3>Tietoja sovelluksesta</h3>

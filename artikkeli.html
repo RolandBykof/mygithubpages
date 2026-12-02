@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tekoäly digitalisaatioasiantuntijan työssä</title>
+<style>
+  :root {
+    --tausta: #ffffff;
+    --teksti: #1a1a1a;
+    --heikko: #4a4a4a;
+    --linkki: #00457c;
+    --reuna: #767676;
+    --korostus: #f2f5f8;
+    --fokus: #c45500;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --tausta: #121212;
+      --teksti: #ededed;
+      --heikko: #b8b8b8;
+      --linkki: #8cc4ff;
+      --reuna: #8a8a8a;
+      --korostus: #1f2429;
+      --fokus: #ffa64d;
+    }
+  }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 46rem;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    color: var(--teksti);
+    background: var(--tausta);
+  }
+  h1 { font-size: 1.9rem; line-height: 1.25; margin-bottom: 0.5rem; }
+  h2 { font-size: 1.5rem; margin: 2.5rem 0 0.75rem; }
+  h3 { font-size: 1.2rem; margin: 1.75rem 0 0.5rem; }
+  a { color: var(--linkki); }
+  a:focus-visible { outline: 3px solid var(--fokus); outline-offset: 2px; }
+  .ingressi { font-size: 1.2rem; color: var(--heikko); }
+  .nosto {
+    background: var(--korostus);
+    border-left: 4px solid var(--reuna);
+    padding: 0.75rem 1rem;
+    margin: 1.5rem 0;
+  }
+  dt { font-weight: 600; margin-top: 0.9rem; }
+  dd { margin-left: 0; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--reuna); color: var(--heikko); font-size: 1rem; }
+</style>
+</head>
+<body>
+<main>
+<article>
+
+<h1>Tekoäly digitalisaatioasiantuntijan työssä</h1>
+
+<p class="ingressi">Puolitoista vuotta sitten Työelämäpalvelut aloitti säännöllisen tutkimustyön siitä, miten tekoälyä voitaisiin hyödyntää näkövammaisten työllisyyden, opiskelun ja yrittäjyyden edistämisessä. Olen tehnyt tätä työtä Työelämäpalvelujen digitalisaatioasiantuntijana: rakentanut tekoälyn avustamana työkaluja, joilla olen purkanut esteitä omassa ja muiden näkövammaisten arjessa. Tässä artikkelissa kerron, mitä olen saanut aikaan ja miksi sillä on merkitystä. Tärkein viesti on kaksiosainen: näkövammaisen työntekijän ei tarvitse itse osata tätä, koska Työelämäpalvelut auttaa, ja ensisijainen tavoite on aina saada palveluntarjoaja korjaamaan oma palvelunsa.</p>
+
+<h2>Lähtökohta: saavutettavuus odottaa liian usein jonkun toisen korjausta</h2>
+
+<p>Näkövammainen työntekijä tekee työtään apuvälineiden avulla. Kun työpaikan asiakkuudenhallintajärjestelmä, palkkajärjestelmä tai puhelinsovellus ei toimi ruudunlukijalla, työ hidastuu tai pysähtyy kokonaan. Perinteinen ratkaisu on ilmoittaa ongelmasta ohjelmiston toimittajalle ja odottaa korjausta. Odotus voi kestää kuukausia tai vuosia, eikä korjausta aina tule.</p>
+
+<p>Halusin selvittää, voiko tekoäly muuttaa tämän asetelman. Pystynkö näkövammaisena asiantuntijana tekoälyn avulla selvittämään esteen niin tarkasti, että palveluntarjoaja saa valmiin korjausehdotuksen? Ja voinko samalla tehdä väliaikaisen ratkaisun, jonka avulla työ jatkuu sillä aikaa, kun varsinainen korjaus on tekeillä?</p>
+
+<p>Puolentoista vuoden kokemusten perusteella vastaus on kyllä. Olen tehnyt kymmeniä selainlaajennuksia, työpöytäsovelluksia ja apuvälineitä tekoälyn kanssa ja testannut niitä oikeissa työ- ja opiskelutilanteissa.</p>
+
+<h2>Peruslähtökohta: palvelu korjataan yhdessä palveluntarjoajan kanssa</h2>
+
+<p>Tavoitteeni ei ole tehdä palveluja uudelleen tai rakentaa näkövammaisille omia rinnakkaisia versioita. Saavutettava palvelu on palvelu, joka toimii kaikille samana, ja siitä vastaa palveluntarjoaja. Lähden siksi aina liikkeelle siitä, että palvelun tekijä tekee korjaukset.</p>
+
+<p>Tekoäly tekee tästä yhteistyöstä aiempaa helpompaa. Ennen palveluntarjoaja sai usein vain epämääräisen ilmoituksen: ”Ruudunlukija ei toimi tässä.” Nyt pystyn kertomaan, mikä sivun elementti on virheellinen, miksi ruudunlukija ei tunnista sitä ja millä muutoksella vika korjaantuu. Toimivan selainlaajennuksen koodi on itsessään konkreettinen korjausehdotus: se näyttää kehittäjälle, mitä palvelussa pitää muuttaa. Kun vika on näin tarkasti kuvattu, korjaaminen on palveluntarjoajalle nopeampaa, ja kynnys tarttua siihen madaltuu.</p>
+
+<p>Selainlaajennus tai apuohjelma on siis silta, ei lopputulos. Se pitää työn käynnissä siihen asti, että palveluntarjoaja on korjannut palvelunsa. Sen jälkeen siltaa ei enää tarvita.</p>
+
+<h2>Miten teen työtä</h2>
+
+<p>Työtapani on vakiintunut toistuvaksi kierrokseksi:</p>
+
+<ol>
+  <li>Huomaan esteen: jokin verkkopalvelu tai ohjelma ei toimi ruudunlukijalla.</li>
+  <li>Kerään tiedon siitä, miltä sivu näyttää koneen silmin. Tätä varten olen tehnyt omat työkalut, jotka esittelen alla.</li>
+  <li>Kuvaan tekoälylle ongelman ja sen, miten palvelun pitäisi toimia ruudunlukijalla.</li>
+  <li>Tekoäly kirjoittaa korjauksen, esimerkiksi selainlaajennuksen tai pienen sovelluksen.</li>
+  <li>Testaan korjauksen ruudunlukijalla ja toistan kierroksen, kunnes palvelu toimii.</li>
+  <li>Toimitan palveluntarjoajalle kuvauksen viasta ja toimivan korjauksen mallin, jotta vika voidaan korjata itse palveluun.</li>
+</ol>
+
+<p>Ohjelmointitaito ei ole tässä edellytys. Ratkaisevaa on ymmärrys siitä, miten ruudunlukija toimii ja mitä käyttäjä tarvitsee.</p>
+
+<h2>Työntekijän ei tarvitse osata tätä – Työelämäpalvelut auttaa</h2>
+
+<p>Haluan korostaa, ettei tämä artikkeli ole vaatimus jokaiselle näkövammaiselle opetella tekemään selainlaajennuksia tai käyttämään tekoälyä ohjelmointiin. Näkövammaisen työntekijän ei tarvitse osata mitään tästä. Riittää, että hän kertoo, missä työ takkuaa.</p>
+
+<p>Työelämäpalvelut voi auttaa koko ketjussa: selvittää, mistä este johtuu, tehdä tarvittaessa väliaikaisen ratkaisun, jotta työ voi jatkua, ja olla yhteydessä palveluntarjoajaan tai työnantajaan, jotta palvelu korjataan pysyvästi. Näin olemme myös toimineet. Monet tässä artikkelissa esitellyistä työkaluista ovat syntyneet siitä, että näkövammainen työntekijä, opiskelija tai asiakas on kertonut esteestä, ja olen ratkaissut sen yhdessä hänen kanssaan.</p>
+
+<p>Työntekijän ja työnantajan kannalta olennaista on, että apua saa. Este ei jää työntekijän omalle vastuulle, eikä työnantajan tarvitse itse keksiä, miten saavuttamaton järjestelmä saadaan toimimaan.</p>
+
+<h3>Tekoälylle silmät: tiedonkeruun työkalut</h3>
+
+<p>Tekoäly ei näe ruutua, enkä näe sitä minäkään. Siksi rakensin ensimmäiseksi työkalut, joilla saan verkkosivun rakenteen tekstinä talteen ja tekoälyn luettavaksi:</p>
+
+<dl>
+  <dt>DOM to Markdown Downloader</dt>
+  <dd>
+    <p>Tärkein työkaluni. Se tallentaa yhdellä pikanäppäimellä koko sivun rakenteen tekstitiedostoksi, jonka voin antaa suoraan tekoälylle. Tiedosto kuvaa sivun sellaisena kuin se on juuri sillä hetkellä, kun ongelma ilmenee, eikä vain sitä, mitä sivun lähdekoodissa lukee.</p>
+    <p>Jokaisesta sivun elementistä tiedostoon kirjautuu sen tyyppi, teksti, ruudunlukijalle tarkoitetut nimet ja roolit sekä muut saavutettavuuden kannalta olennaiset ominaisuudet. Lisäksi työkalu merkitsee tiedostoon valmiiksi kohdat, jotka vaativat huomiota:</p>
+    <ul>
+      <li>painikkeet ja muut toiminnot, joihin ei pääse näppäimistöllä</li>
+      <li>painikkeet ja kentät, joilla ei ole ruudunlukijalle luettavaa nimeä</li>
+      <li>elementit, jotka ovat sivulla mutta piilossa näkyvistä.</li>
+    </ul>
+    <p>Tiedostosta näkee myös, missä kohdistin oli tallennushetkellä, ja kyseisen elementin koodi tallentuu kokonaisuudessaan. Lomakekenttien todellinen tila kirjautuu ylös, esimerkiksi onko valintaruutu rastitettu ja mitä kenttään on kirjoitettu. Salasanoja työkalu ei tallenna.</p>
+    <p>Työkalu tallentaa myös värit, jotka selain oikeasti piirtää ruudulle. Tämä on tärkeää, koska monessa palvelussa tieto välitetään pelkällä värillä. Esimerkiksi junan paikkakartassa vapaa ja varattu paikka erottuvat toisistaan vain värin perusteella. Kun väri on tiedostossa, tekoäly voi kirjoittaa korjauksen, joka kertoo saman tiedon ruudunlukijalle sanoin.</p>
+  </dd>
+  <dt>A11y Command Center Pro (elementtiskanneri)</dt>
+  <dd>Listaa sivulta saavutettavuudeltaan puutteelliset elementit, kuten nimettömät painikkeet ja kentät.</dd>
+  <dt>NVDA-lisäosa DOM Inspector</dt>
+  <dd>Kopioi leikepöydälle tarkat tekniset tiedot siitä elementistä, jonka kohdalla ruudunlukijan kohdistin on. Voin siis osoittaa ongelmakohdan sellaisena kuin sen kuulen.</dd>
+  <dt>Minna</dt>
+  <dd>Analysoi sivun rakenteen ja korjaa yleisimmät saavutettavuusvirheet sekä verkossa että paikallisissa tiedostoissa.</dd>
+</dl>
+
+<p>Näiden työkalujen avulla pystyn kuvaamaan esteen tekoälylle niin tarkasti, että korjaus onnistuu yleensä muutamalla kierroksella.</p>
+
+<h2>Jokainen työ on kartuttanut osaamista</h2>
+
+<p>Ennen esimerkkejä haluan korostaa yhtä asiaa: jokainen tekemäni työ on ollut myös lisäkoulutusta. Sekin, joka ei suoraan liity työhön, opiskeluun tai yrittäjyyteen, on opettanut jotain, mitä olen voinut hyödyntää seuraavassa tehtävässä.</p>
+
+<p>Esimerkiksi korttipelin ruudunlukijatukea tehdessäni opin, miten nopeasti muuttuvan sivun tapahtumat saadaan ruudunlukijan kuuluviin. Samaa tekniikkaa tarvitaan työpaikan järjestelmissä, joissa ilmoitukset ja tilan muutokset ilmestyvät ruudulle huomaamatta. Jokainen ratkaistu valikko, taulukko tai painike on kasvattanut ymmärrystäni siitä, miten saavutettavuusvirheet syntyvät ja miten ne korjataan. Samalla olen oppinut käyttämään tekoälyä yhä tehokkaammin.</p>
+
+<p>Siksi en jaa töitä hyödyllisiin ja turhiin. Jokainen niistä on lisännyt osaamista, jolla voin auttaa näkövammaisia työntekijöitä, opiskelijoita ja yrittäjiä.</p>
+
+<h2>Esimerkkejä: työelämä</h2>
+
+<h3>Työpaikan järjestelmät käyttökuntoon</h3>
+
+<p>Merkittävimpiä tuloksiani ovat selainlaajennukset, jotka korjaavat työssä käytettäviä verkkopalveluja. Jokainen niistä toimii samalla korjausehdotuksena palveluntarjoajalle:</p>
+
+<dl>
+  <dt>Telavox-laajennus</dt>
+  <dd>Lisää pikanäppäimiä ja parantaa ruudunlukijatukea Telavox-puhelinjärjestelmään. Puhelinvaihde on asiakaspalvelutyön perustyökalu.</dd>
+  <dt>Oima Palkkajakso A11y Fix</dt>
+  <dd>Korjaa palkkajaksovalikon, jota ruudunlukija ei pystynyt käyttämään. Jopa oman palkkatiedon käsittely voi edellyttää apua, jos järjestelmä ei ole saavutettava.</dd>
+  <dt>Palautekäsittely ja Combobox</dt>
+  <dd>Korjaavat suodatusvalikoita ja alasvetovalikoita, jotka eivät toimineet näppäimistöllä. Samantyyppinen virhe toistuu lukuisissa järjestelmissä, joten kerran oppimani korjaustapa on helppo soveltaa muualle.</dd>
+  <dt>Gmail-laajennus</dt>
+  <dd>Gmailin viestiluettelossa ruudunlukija ei kerro selkeästi, mikä viesti on valittuna, ja viestin avaamisen jälkeen tekstin alkuun on vaikea löytää. Laajennuksen avulla pääsen viestiluettelossa lähettäjän alkukirjaimella suoraan kyseisen lähettäjän viestiin, ja Home ja End vievät luettelon alkuun ja loppuun. Jokaisen viestin kohdalla ruudunlukija lukee lähettäjän, aiheen, viestin alun ja päivämäärän. Kun avaan viestin, kohdistin siirtyy suoraan viestin tekstiin, ja ruudunlukija alkaa lukea sitä heti. Viestin alkuun lisätty otsikko ”Viesti” auttaa palaamaan tekstin alkuun. Sähköposti on useimmissa töissä tärkein työväline, ja laajennus nopeuttaa viestien läpikäyntiä huomattavasti.</dd>
+  <dt>LinkedIn-laajennus</dt>
+  <dd>LinkedInin syötteessä julkaisut ovat pitkänä yhtenäisenä sivuna, jossa ruudunlukijalla on vaikea erottaa, mistä yksi julkaisu alkaa ja toinen loppuu. Laajennus merkitsee jokaisen julkaisun tekstin otsikoksi, jolloin pääsen ruudunlukijan otsikkonavigoinnilla julkaisusta toiseen yhdellä näppäimellä. Otsikot ilmestyvät automaattisesti myös syötettä selattaessa latautuviin uusiin julkaisuihin. Näin ammatillisten verkostojen seuraaminen ja niihin osallistuminen onnistuu ruudunlukijalla yhtä sujuvasti kuin muilta.</dd>
+</dl>
+
+<h3>Diarium: laajennus, joka tekee työn mahdolliseksi</h3>
+
+<p>Diarium on ajanvarausohjelma, jolla hoidetaan asiakkaiden ajanvaraukset, hoitojaksot, kurssit ja työvuorot. Tein laajennuksen Näkövammaisten liiton käyttöön, ja ruudunlukijalla työskentelevälle se on käytännössä välttämätön. Ilman sitä ohjelman keskeisimmät toiminnot eivät toimi ruudunlukijalla lainkaan tai vaativat näkevän kollegan apua.</p>
+
+<p>Ohjelmassa oli esteitä jokaisessa työn vaiheessa:</p>
+
+<ul>
+  <li><strong>Varausikkunan pudotusvalikot eivät toimineet ruudunlukijalla.</strong> Tyyppiryhmää ja varauksen tyyppiä ei voinut valita, joten varausta ei voinut tehdä loppuun. Laajennus korvaa valikot saavutettavilla hakukentillä, joista vaihtoehdon voi valita nuolinäppäimillä.</li>
+  <li><strong>Sarjavaraus, tulostus, työvuoron lisäys ja nettivaraus olivat pelkkiä klikattavia tekstejä</strong>, joita ei voinut käyttää näppäimistöllä. Laajennus muuttaa ne oikeiksi painikkeiksi.</li>
+  <li><strong>Kalenteri on visuaalinen ruudukko</strong>, josta ruudunlukija ei pysty kertomaan, mitä kenelläkin on milläkin hetkellä. Laajennus koostaa näkymän varaukset luetteloksi, jossa jokainen rivi kertoo päivän, kellonajan, asiakkaan, varauksen tyypin ja työntekijän. Viikonpäivään pääsee hyppäämään sen alkukirjaimella.</li>
+  <li><strong>Uuden varauksen tekeminen vaati hiirtä</strong>, koska vapaa aika valitaan klikkaamalla kalenteriruudukkoa. Laajennus avaa puunäkymän, josta valitaan päivä, työntekijä ja kellonaika. Sen jälkeen varauslomake aukeaa oikeaan kohtaan valmiiksi.</li>
+  <li><strong>Hoitojaksot ja tapahtumalistat olivat taulukoita</strong>, joita piti lukea solu kerrallaan. Laajennus lisää jokaiselle riville otsikon, joka kertoo kaikki tiedot kerralla, ja otsikosta toiseen pääsee yhdellä näppäimellä.</li>
+</ul>
+
+<p>Lisäksi laajennus tuo pikanäppäimet ohjelman eri osiin ja kalenterissa liikkumiseen, työvuorojen kuunteluun ja lisäämiseen sekä asiakashakuun. Mukana on käyttöohje, jonka saa auki pikanäppäimellä suoraan Diariumista.</p>
+
+<p>Diarium on hyvä esimerkki siitä, miksi palvelun korjaaminen palveluntarjoajan kautta on tärkeää. Laajennus pitää työn käynnissä tänään, mutta kaikki sen tekemät korjaukset kuuluisivat oikeastaan itse ohjelmaan. Laajennuksen koodi näyttää palveluntarjoajalle tarkasti, mitä on muutettava.</p>
+
+<h3>Arkisten työtehtävien automatisointi</h3>
+
+<p>Osa työtehtävistä on näkövammaiselle kohtuuttoman hitaita, vaikka ohjelma olisi teknisesti saavutettava. Esimerkiksi suuren taulukon silmäily onnistuu näkevältä sekunneissa, mutta ruudunlukijalla se vie pitkään. Tällaisiin tilanteisiin olen tehnyt pieniä apuohjelmia:</p>
+
+<ul>
+  <li><strong>Asiakasmäärien laskija</strong> käy läpi kansiollisen Excel-tiedostoja ja laskee asiakasmäärät valmiiksi raportiksi.</li>
+  <li><strong>Google- ja Microsoft-työkalut</strong> hakevat kalenteritiedot, kokousajat ja sähköpostit yksinkertaiseen, ruudunlukijalle sopivaan näkymään.</li></ul>
+
+<h3>Työmatkat ja asiointi</h3>
+
+<p>Työelämään kuuluu myös matkustamista ja asiointia. <strong>VR-laajennus</strong> lisää junan paikkakartan rinnalle tekstimuotoisen listan, josta voin valita paikan näppäimistöllä. Ennen tätä paikanvalinta oli ruudunlukijalla käytännössä mahdotonta.</p>
+
+<h2>Esimerkkejä: opiskelu ja lukeminen</h2>
+
+<p>Opiskelu on lukemista, ja juuri lukemisessa näkövammaisen esteet ovat suurimmat. Kirja on saatavilla väärässä muodossa tai asiakirjan rakenne on hukassa. Olen tehnyt tähän kokonaisen työkaluketjun:</p>
+
+<dl>
+  <dt>Lammio Reader</dt>
+  <dd>Äänikirjasovellus, joka toistaa DAISY-äänikirjoja ja lukee EPUB-, Word-, PDF- ja tekstitiedostot puhesynteesillä. Suunnittelin kirjanmerkit, sisällysluettelon ja navigoinnin otsikoittain, lauseittain tai sivuittain VoiceOver-käyttäjälle alusta alkaen. Sovelluksesta on versiot sekä iPhonelle että Windowsille.</dd>
+  <dt>DAISY Online -asiakas</dt>
+  <dd>Kuuntelee Celian ja Luetuksen kirjoja suoraan palvelimelta lataamatta koko kirjaa.</dd>
+  <dt>PDF-putsari ja EPUB/HTML-lukija</dt>
+  <dd>Siivoavat PDF-tiedostoista ylä- ja alatunnisteet ja rakentavat asiakirjasta otsikoiden mukaan navigoitavan rakenteen.</dd>
+</dl>
+
+
+<h3>Ohjelmointi ruudunlukijalla</h3>
+
+<p>Tekoäly on avannut näkövammaisille myös ohjelmistokehityksen. Siihen liittyy kuitenkin omia esteitä. Python-kielessä koodin rakenne ilmaistaan sisennyksillä, joita ruudunlukija ei luontevasti kerro. Tein tähän <strong>Sisennyseditorin</strong>, joka soittaa rivillä liikuttaessa lyhyen sävelen. Sävelkorkeus kertoo sisennystason, jolloin hahmotan koodin rakenteen korvalla. <strong>SAPI-editori</strong> lukee tekstitiedostoa rivi kerrallaan puhesynteesillä.</p>
+
+<h2>Esimerkkejä: puhe, ääni ja video</h2>
+
+<dl>
+  <dt>Oma suomenkielinen puheääni (Piper FI Recorder)</dt>
+  <dd>Saavutettava äänitystyökalu, jolla tuotan aineiston oman suomenkielisen puhesynteesiäänen kouluttamiseen.</dd>
+  <dt>Videokuvailu</dt>
+  <dd>Tuottaa videolle kuvailutulkkauksen tekoälyn avulla. Ohjelma etsii videon puhetauot, pyytää tekoälyä kuvailemaan, mitä kuvassa tapahtuu, ja lukee kuvailun taukoihin puhesynteesillä. Kuvailuja voi muokata jälkikäteen.</dd>
+</dl>
+
+<p>Videokuvailu kääntää tavanomaisen asetelman ympäri: tekoäly ei ainoastaan auta minua kuluttamaan sisältöä, vaan sen avulla voin myös tuottaa saavutettavaa sisältöä muille. Se on yksi mahdollinen ammatti ja yritystoiminnan muoto näkövammaiselle.</p>
+
+<h2>Yrittäjyys: tekijästä tuottajaksi</h2>
+
+<p>Yrittäjyyden kannalta tärkein havaintoni on, että näkövammainen voi tekoälyn avulla rakentaa valmiita tuotteita. Lammio Reader on tästä esimerkki. Olen laatinut sovellukselle käyttöohjeet, tietosuojaselosteen ja käännökset useille kielille, ja vien sitä sovelluskauppaan. Kaiken tämän olen tehnyt ilman ohjelmistotalon tukea.</p>
+
+<p>Näkövammaisella yrittäjällä on lisäksi vahva erityisosaaminen: hän tietää omasta kokemuksestaan, missä saavutettavuus pettää. Tekemäni saavutettavuuden analyysi- ja korjaustyökalut ovat suoraan hyödynnettävissä saavutettavuuskonsultoinnissa ja -testauksessa.</p>
+
+<h2>Myös vapaa-aika kuuluu osallisuuteen</h2>
+
+<p>Osa laajennuksistani koskee harrastuksia. Olen tehnyt bridgen verkkopelialustoille BBO:lle, Funbridgelle, IntoBridgelle, RealBridgelle ja Bridge Champille ruudunlukijatuen, joka lukee kortit ja tarjoukset ääneen ja mahdollistaa pelaamisen näppäimistöllä. Lisäksi olen tehnyt tuen Trickster Cards -korttipelille ja DAZN-urheilupalvelun videosoittimelle. Yle Vaalikoneen poliittisen nelikentän muutin tekstiksi, joka kertoo ehdokkaan sijainnin kartalla.</p>
+
+<p>Nämä eivät ole työelämää, mutta ne kertovat samasta asiasta. Kun este voidaan purkaa nopeasti ja edullisesti, näkövammaisen ei tarvitse jäädä ulkopuolelle. Yhteiset harrastukset ja ajankohtaiset keskustelut ovat myös osa työyhteisöön kuulumista.</p>
+
+<h2>Miten tämä parantaa näkövammaisen asemaa työelämässä</h2>
+
+<dl>
+  <dt>Työ jatkuu, ja palvelu korjaantuu nopeammin</dt>
+  <dd>Saavuttamaton työjärjestelmä ei enää välttämättä estä työn tekemistä, koska väliaikaisen ratkaisun voi tehdä päivissä, joskus tunneissa. Samalla palveluntarjoaja saa tarkan korjausehdotuksen, joten pysyvä korjaus ei jää vuosien päähän.</dd>
+  <dt>Apua saa ilman omaa teknistä osaamista</dt>
+  <dd>Työntekijän ei tarvitse ratkaista esteitä itse. Työelämäpalvelut selvittää ongelman ja hoitaa yhteydenpidon palveluntarjoajaan.</dd>
+  <dt>Tuottavuusero kapenee</dt>
+  <dd>Kun hitaat vaiheet, kuten taulukoiden läpikäynti tai dokumenttien muuntaminen, hoituvat automaattisesti, näkövammainen työntekijä voi keskittyä varsinaiseen työhönsä.</dd>
+  <dt>Itsenäisyys kasvaa</dt>
+  <dd>Riippuvuus näkevän kollegan avusta vähenee. Tämä parantaa sekä työssä jaksamista että työnantajan kokemusta näkövammaisen työntekijän palkkaamisesta.</dd>
+  <dt>Uusia ammatteja ja ansaintamahdollisuuksia</dt>
+  <dd>Saavutettavuusasiantuntijuus, sovelluskehitys, kuvailutulkkaus ja sisällöntuotanto ovat aloja, joille tekoäly avaa näkövammaisille uusia ovia.</dd>
+  <dt>Tietosuoja säilyy</dt>
+  <dd>Useat tekemistäni työkaluista, kuten PDF-putsari ja oma suomenkielinen puheääni, toimivat kokonaan omalla koneella. Niitä voi siksi käyttää myös luottamuksellisten työasiakirjojen kanssa.</dd>
+</dl>
+
+<h2>Rajoitukset ja vastuut</h2>
+
+<p>On syytä olla rehellinen siitä, mitä tämä ei ratkaise. Selainlaajennus on paikkaus, ei korjaus. Kun palveluntarjoaja muuttaa sivustoaan, laajennus voi lakata toimimasta, ja minun on päivitettävä se. Juuri siksi pysyvä ratkaisu on aina korjaus itse palveluun. Vastuu saavutettavuudesta kuuluu ohjelmistojen tekijöille ja hankkijoille, eikä väliaikainen ratkaisu poista tätä vastuuta.</p>
+
+<p>Työpaikoilla on myös tietoturvakäytäntöjä, jotka rajoittavat omien laajennusten ja ohjelmien asentamista. Jotta tekoälyn tuomat mahdollisuudet saadaan laajasti käyttöön, tarvitaan työnantajien, IT-tuen ja palveluntarjoajien yhteistyötä.</p>
+
+<p>Lisäksi tekoäly tekee virheitä. Testaan jokaisen korjauksen ruudunlukijalla oikeassa käytössä, eikä tätä testaamista voi ulkoistaa tekoälylle.</p>
+
+<h2>Lopuksi</h2>
+
+<p>Puolentoista vuoden tutkimustyö on osoittanut minulle, että tekoäly voi siirtää näkövammaisen roolia avun odottajasta ratkaisujen tekijäksi ja palveluntarjoajien kumppaniksi. En ole tehnyt työkaluja laboratoriossa vaan arjen tarpeista: palkkajärjestelmästä, puhelinvaihteesta, kurssikirjasta ja junalipusta. Juuri siksi ne kertovat, mitä tekoäly voi käytännössä tarkoittaa näkövammaisen työelämälle.</p>
+</article>
+</main>
+
+<footer>
+  <p><a href="index.html">Takaisin etusivulle</a></p>
+</footer>
+</body>
+</html>
