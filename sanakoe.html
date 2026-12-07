@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sanakoe – sademetsä</title>
+<title>Sanakoe – Explore English 4, unit 2</title>
 <style>
   :root {
     --bg: #ffffff; --fg: #111111; --muted: #444444;
@@ -73,12 +73,12 @@
 </head>
 <body>
 <main>
-  <h1>Sanakoe: sademetsä</h1>
+  <h1>Sanakoe: Explore English 4, unit 2</h1>
 
   <!-- Aloitusnäkymä -->
   <section id="start" aria-labelledby="start-title">
     <h2 id="start-title" tabindex="-1">Aloita koe</h2>
-    <p>Koe kysyy 10 satunnaista sanaa. Kirjoita vastaus ja paina Enter. Jokaisesta oikeasta vastauksesta saat yhden pisteen.</p>
+    <p>Koe kysyy 10 satunnaista sanaa. Kirjoita vastaus ja paina Enter. Jokaisesta oikeasta vastauksesta saat yhden pisteen. Kirjoita superlatiivin eteen the, esimerkiksi the tallest.</p>
     <fieldset>
       <legend>Kysymysten suunta</legend>
       <label><input type="radio" name="dir" value="fi-en" checked> Suomi → englanti</label>
@@ -119,56 +119,77 @@
 </main>
 
 <script>
+// Sanat: sanakoe/sanasto.txt. Taivutusmuodot (vertailumuodot, menneet muodot,
+// monikot) ovat omina kysymyksinään. Pilkulla erotetut synonyymit hyväksytään
+// myös yksinään.
 const WORDS = [
-  ["esite", "a brochure"],
-  ["sademetsä", "a rainforest"],
-  ["päiväntasaaja", "an equator"],
-  ["Aasia", "Asia"],
-  ["Väli-Amerikka", "Central America"],
-  ["upea", "spectacular"],
-  ["seikkailu", "an adventure"],
-  ["elämän (kerran elämässä)", "of a lifetime"],
-  ["aluskasvillisuuskerros", "understory layer"],
-  ["latvusto", "a canopy"],
-  ["tutkia", "examine"],
-  ["pohjakerros", "forest floor"],
-  ["latvuskerros", "emergent layer"],
-  ["oksista muodostunut katto", "a roof of branches"],
-  ["kostea", "damp"],
-  ["mätänevä", "rotting"],
-  ["lahoava", "decaying"],
-  ["laiskiaiset", "sloths"],
-  ["peittää", "cover"],
-  ["laji", "species"],
-  ["tutkijat", "scientists"],
-  ["herätä eloon", "come alive"],
-  ["koit", "moths"],
-  ["satoja", "hundreds of"],
-  ["vilkkua", "wink"],
-  ["sen", "its"],
-  ["pari, puoliso", "a mate"],
-  ["liukua ja luikerrella", "slide and slither"],
-  ["hiipiä lähelle", "sneak up"],
-  ["napata", "grab"],
-  ["heinäsirkat", "grasshoppers"],
-  ["tuntosarvet", "feelers"],
-  ["tahmeat sormet", "sticky fingers"]
+  // Bugs are helpful (Explore English 4, unit 2, week 2)
+  ["bakteeri, pöpö, ötökkä", "a bug"],
+  ["sisällä", "indoors"],
+  ["ulkona", "outdoors"],
+  ["maan alla", "underground"],
+  ["missä tahansa", "wherever"],
+  ["löytää", "find"],
+  ["löysi", "found"],
+  ["haava", "a cut"],
+  ["laastari", "a plaster"],
+  ["olla samaa mieltä", "agree"],
+  ["aiheuttaa", "cause"],
+  ["pitäisi", "should"],
+  ["ei selviä ilman meitä", "can't do without us"],
+  ["itse asiassa", "in fact"],
+  ["olla velkaa", "owe"],
+  ["lahottaa, mädättää", "rot"],
+  ["omenakota", "an apple core"],
+  ["perunan kuori", "a potato skin"],
+  ["ruuantähteet", "scraps"],
+  ["mätäneminen", "decay"],
+  ["mahdollinen", "possible"],
+  // Animals from another time (Explore English 4, unit 2, week 3)
+  ["outo", "strange"],
+  ["jäänteet", "remains"],
+  ["syödä", "eat"],
+  ["söi", "ate"],
+  ["hiiri", "a mouse"],
+  ["hiiret", "mice"],
+  ["nisäkäs", "a mammal"],
+  ["olento", "a creature"],
+  ["kasvaa", "grow"],
+  ["kasvoi", "grew"],
+  ["kaula", "a neck"],
+  ["pitkä", "tall"],
+  ["pidempi", "taller"],
+  ["pisin", "the tallest"],
+  ["painava", "heavy"],
+  ["painavampi", "heavier"],
+  ["painavin", "the heaviest"],
+  ["painaa", "weigh"],
+  ["syöksyhammas", "a tusk"],
+  ["hyökkääjä", "an attacker"],
+  ["ei pystynyt lentämään", "couldn't fly"],
+  ["kynsi", "a claw"],
+  ["tarttua", "grip"],
+  ["leuka", "a jaw"],
+  ["takajalat", "hind feet"],
+  ["kaksi kertaa", "twice"],
+  ["yhtä painava kuin", "as heavy as"]
 ];
 const ROUND = 10;
 
 const $ = id => document.getElementById(id);
 let dir = "fi-en", questions = [], idx = 0, score = 0, answers = [];
 
-// Vertailu: ei välitä isoista kirjaimista, välimerkeistä eikä artikkeleista (a, an, the).
-function norm(s, lang) {
+// Vertailu: ei välitä isoista kirjaimista eikä välimerkeistä. dropArticle
+// poistaa englannista alun artikkelin (a, an, the); ks. check().
+function norm(s, lang, dropArticle = false) {
   s = s.toLowerCase().replace(/\(.*?\)/g, " ").replace(/[.,!?;:'"’\-]/g, " ").replace(/\s+/g, " ").trim();
-  if (lang === "en") s = s.replace(/^(a|an|the) /, "");
+  if (lang === "en" && dropArticle) s = s.replace(/^(a|an|the) /, "");
   return s;
 }
 // Hyväksytyt vastaukset: koko muoto sekä pilkulla erotetut vaihtoehdot (esim. "pari" tai "puoliso").
-function accepted(target, lang) {
-  const set = new Set([norm(target, lang)]);
-  target.split(",").forEach(p => set.add(norm(p, lang)));
+function accepted(target, lang, dropArticle = false) {
+  const set = new Set([norm(target, lang, dropArticle)]);
+  target.split(",").forEach(p => set.add(norm(p, lang, dropArticle)));
   return set;
 }
 
@@ -224,10 +245,19 @@ function check(e) {
     $("feedback").className = "feedback";
     return;
   }
-  const ok = accepted(target, lang).has(norm(given, lang));
+  // Artikkeli vaaditaan vain superlatiiveissa (the tallest). Muissa sanoissa
+  // a, an ja the jätetään tarkistuksessa huomiotta.
+  const strict = lang === "en" && /^the /i.test(target);
+  const ok = accepted(target, lang, !strict).has(norm(given, lang, !strict));
+  // Superlatiivi oikein mutta the puuttuu: lasketaan vääräksi, mutta
+  // kerrotaan, että vika oli vain artikkelissa.
+  const articleOnly = !ok && strict &&
+    accepted(target, lang, true).has(norm(given, lang, true));
   if (ok) score++;
-  answers.push({ prompt: dir === "fi-en" ? fi : en, target, given, ok });
-  $("feedback").textContent = ok ? `Oikein! ${target}` : `Väärin. Oikea vastaus on: ${target}`;
+  answers.push({ prompt: dir === "fi-en" ? fi : en, target, given, ok, articleOnly });
+  $("feedback").textContent = ok ? `Oikein! ${target}`
+    : articleOnly ? `Melkein! Muista the. Oikea vastaus on: ${target}`
+    : `Väärin. Oikea vastaus on: ${target}`;
   $("feedback").className = "feedback " + (ok ? "ok" : "bad");
   $("score").textContent = `Pisteet: ${score}`;
   $("answer").disabled = true;
@@ -267,7 +297,9 @@ function finish() {
     li.className = a.ok ? "ok" : "bad";
     li.textContent = a.ok
       ? `${a.prompt}: ${a.given} – oikein`
-      : `${a.prompt}: vastasit ${a.given}, oikea vastaus ${a.target} – väärin`;
+      : a.articleOnly
+        ? `${a.prompt}: vastasit ${a.given}, oikea vastaus ${a.target} – the puuttui`
+        : `${a.prompt}: vastasit ${a.given}, oikea vastaus ${a.target} – väärin`;
     list.appendChild(li);
   });
   $("result-title").focus();

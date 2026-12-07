@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Facebook-avustaja",
+  "version": "2.2",
+  "description": "Lisää Facebookin julkaisuteksteihin h5-tason otsikot ruudunlukijan navigointia varten",
+  "permissions": [],
+  "content_scripts": [
+    {
+      "matches": ["https://www.facebook.com/*", "https://facebook.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

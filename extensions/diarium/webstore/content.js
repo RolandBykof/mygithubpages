@@ -2434,9 +2434,9 @@ DiariumA11y.help = {
       <h2 id="mika-h">Mikä tämä on?</h2>
 
       <p>
-        Tämä laajennus on tehty Näkövammaisten liitto ry:n käyttöön
-        helpottamaan Diarium-ajanvarausohjelman käyttöä näkövammaisten
-        työntekijöiden arjessa. Laajennus parantaa ohjelman saavutettavuutta
+        Tämä laajennus helpottaa Diarium-ajanvarausohjelman käyttöä
+        ruudunlukuohjelmalla. Laajennuksen on kehittänyt Näkövammaisten
+        liitto ry. Laajennus parantaa ohjelman saavutettavuutta
         monin tavoin: se lisää pikanäppäintoiminnot kalenterin selaamiseen ja
         uusien varausten tekemiseen, korjaa ruudunlukijalle toimimattomat
         pudotusvalikot ja toimintopainikkeet varausikkunassa, helpottaa
@@ -2769,7 +2769,7 @@ DiariumA11y.help = {
 };
 
 // ---------------------------------------------------------------------------
-// Käynnistys (DiariumA11y – oma.diarium.fi)
+// Käynnistys (DiariumA11y – oma.diarium.fi ja coronaria.diarium.fi)
 // ---------------------------------------------------------------------------
 DiariumA11y.init = function () {
   // Kaikilla sivuilla
@@ -3556,7 +3556,8 @@ DiariumKurssitA11y.init = function () {
 (function () {
   var host = window.location.hostname;
 
-  if (host === "oma.diarium.fi") {
+  // coronaria.diarium.fi on sama Diarium kuin oma.diarium.fi.
+  if (host === "oma.diarium.fi" || host === "coronaria.diarium.fi") {
     DiariumA11y.init();
     return;
   }
