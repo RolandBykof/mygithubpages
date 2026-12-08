@@ -108,7 +108,19 @@
 <button type="button" class="secondary" id="forgetVoice" hidden>Poista tallennettu ääni selaimesta</button>
 
 <h2>Kirja</h2>
-<div class="row">
+<!-- Chrome ja Edge: kirja valitaan kansiosta, ja valmis ZIP tallentuu samaan kansioon. -->
+<div id="bookFolderArea" hidden>
+  <p id="folderInfo">Kansiota ei ole valittu.</p>
+  <button type="button" id="pickFolder">Valitse kirjan kansio</button>
+  <button type="button" class="secondary" id="reuseFolder" hidden>Käytä edellistä kansiota</button>
+  <p class="note">Valmis äänikirja tallentuu ZIP-tiedostona samaan kansioon kuin kirja. Selain kysyy luvan muokata kansiota, kun kansio valitaan tai otetaan uudelleen käyttöön.</p>
+  <div class="row">
+    <label for="bookSelect">E-kirja (EPUB tai TXT)</label>
+    <select id="bookSelect"><option value="">Valitse ensin kansio</option></select>
+  </div>
+</div>
+<!-- Muut selaimet: tavallinen tiedostovalinta, ja kirja ladataan Lataukset-kansioon. -->
+<div class="row" id="bookFileRow">
   <label for="bookFile">E-kirja (EPUB tai TXT)</label>
   <input type="file" id="bookFile" accept=".epub,.txt">
 </div>
@@ -159,7 +171,7 @@
 </div>
 <p id="status">Valmis.</p>
 <div id="live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
-<div class="row check">
+<div class="row check" id="noncommercialRow">
   <input type="checkbox" id="noncommercial"> <label for="noncommercial">En käytä Ville-äänellä tehtyjä tiedostoja kaupallisiin tarkoituksiin</label>
 </div>
 <button type="button" id="startBtn">Aloita muunnos</button>
@@ -1671,12 +1683,17 @@ const PAUSE_DEFAULTS = {
 };
 const SETTINGS_KEY = "lammioMuunnin.asetukset";
 const LEXICON_KEY = "lammioMuunnin.sanasto";
+const NONCOMMERCIAL_KEY = "lammioMuunnin.eiKaupalliseen";
+const BOOK_EXTENSIONS = [".epub", ".txt"];
+// Kansiovalinta ja kirjoittaminen kansioon (File System Access API): Chrome ja Edge.
+const FOLDER_MODE = typeof window.showDirectoryPicker === "function";
 
 const $ = id => document.getElementById(id);
 
 const state = {
   voice: null,        // { name, config, model?: ArrayBuffer, modelUrl?: string, stored: bool }
   bookFile: null,
+  bookDir: null,      // kansio, josta kirja valittiin (FileSystemDirectoryHandle)
   busy: false,
   cancelled: false,
   pool: null,
@@ -2385,7 +2402,11 @@ async function loadBook(file) {
 }
 
 async function onBookChosen() {
-  const file = $("bookFile").files[0];
+  state.bookDir = null;
+  await useBookFile($("bookFile").files[0] || null);
+}
+
+async function useBookFile(file) {
   state.bookFile = file || null;
   if (!file) return;
   let title = stem(file.name), author = "";
@@ -2405,13 +2426,148 @@ async function onBookChosen() {
   $("bookAuthor").value = author;
 }
 
+// ----- Kirjan kansio ----------------------------------------------------
+
+// Valittu kansio tallennetaan selaimen tietokantaan, jotta sitä ei tarvitse
+// etsiä uudelleen. Lupa kansion muokkaamiseen pitää silti antaa uudelleen,
+// kun sivu avataan seuraavan kerran (selain vaatii siihen painalluksen).
+const folderPermission = { mode: "readwrite" };
+
+function isBookName(name) {
+  const lower = name.toLowerCase();
+  return BOOK_EXTENSIONS.some(ext => lower.endsWith(ext));
+}
+
+async function listBooks(dir) {
+  const names = [];
+  for await (const entry of dir.values()) {
+    if (entry.kind === "file" && isBookName(entry.name)) names.push(entry.name);
+  }
+  return names.sort((a, b) => a.localeCompare(b, "fi", { sensitivity: "base", numeric: true }));
+}
+
+async function openFolder(dir) {
+  const names = await listBooks(dir);
+  state.bookDir = dir;
+  state.bookFile = null;
+  $("bookTitle").value = "";
+  $("bookAuthor").value = "";
+  $("reuseFolder").hidden = true;
+  const select = $("bookSelect");
+  select.replaceChildren();
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = names.length ? "Valitse kirja" : "Kansiossa ei ole EPUB- tai TXT-kirjoja";
+  select.appendChild(placeholder);
+  for (const name of names) {
+    const o = document.createElement("option");
+    o.value = name;
+    o.textContent = name;
+    select.appendChild(o);
+  }
+  const count = names.length === 1 ? "1 kirja" : `${names.length} kirjaa`;
+  $("folderInfo").textContent = `Kansio: ${dir.name} (${count}).`;
+  try { await idbPut("bookFolder", dir); } catch { /* kansiota ei muisteta */ }
+  state.lastAnnounceText = "";
+  setStatus(names.length ? `Kansio ${dir.name} valittu. Siinä on ${count}. Valitse kirja luettelosta.`
+    : `Kansiossa ${dir.name} ei ole EPUB- tai TXT-kirjoja.`, { force: true });
+  select.focus();
+}
+
+async function onPickFolder() {
+  let dir;
+  try {
+    dir = await window.showDirectoryPicker({ id: "lammio-kirjat", mode: "readwrite" });
+  } catch (err) {
+    if (err && err.name === "AbortError") return;
+    setStatus("Kansion valinta epäonnistui: " + ((err && err.message) || err), { force: true });
+    return;
+  }
+  try { await openFolder(dir); }
+  catch (err) { setStatus("Kansion lukeminen epäonnistui: " + ((err && err.message) || err), { force: true }); }
+}
+
+async function onReuseFolder() {
+  let dir = null;
+  try { dir = await idbGet("bookFolder"); } catch { dir = null; }
+  if (!dir) { $("reuseFolder").hidden = true; return; }
+  try {
+    if (await dir.requestPermission(folderPermission) !== "granted") {
+      setStatus("Kansion käyttöön ei saatu lupaa. Valitse kansio uudelleen.", { force: true });
+      return;
+    }
+    await openFolder(dir);
+  } catch {
+    // Kansio on siirretty tai poistettu.
+    try { await idbDelete("bookFolder"); } catch { /* ohitetaan */ }
+    $("reuseFolder").hidden = true;
+    $("folderInfo").textContent = "Kansiota ei ole valittu.";
+    setStatus("Edellistä kansiota ei löytynyt. Valitse kansio uudelleen.", { force: true });
+    $("pickFolder").focus();
+  }
+}
+
+async function onBookSelected() {
+  const name = $("bookSelect").value;
+  if (!name || !state.bookDir) { state.bookFile = null; return; }
+  try {
+    const handle = await state.bookDir.getFileHandle(name);
+    await useBookFile(await handle.getFile());
+  } catch (err) {
+    state.bookFile = null;
+    setStatus("Kirjan avaaminen epäonnistui: " + ((err && err.message) || err), { force: true });
+  }
+}
+
+async function initBookFolder() {
+  if (!FOLDER_MODE) return;
+  $("bookFolderArea").hidden = false;
+  $("bookFileRow").hidden = true;
+  let dir = null;
+  try { dir = await idbGet("bookFolder"); } catch { dir = null; }
+  if (!dir) return;
+  let permission = "prompt";
+  try { permission = await dir.queryPermission(folderPermission); } catch { permission = "prompt"; }
+  if (permission === "granted") {
+    try { await openFolder(dir); return; } catch { /* kansio poistunut */ }
+  }
+  $("folderInfo").textContent = `Edellinen kansio: ${dir.name}. Ota se käyttöön painikkeella Käytä edellistä kansiota tai valitse toinen kansio.`;
+  $("reuseFolder").hidden = false;
+}
+
+// Vapaa tiedostonimi kansiossa: "Kirja.zip", "Kirja (2).zip", ... Olemassa
+// olevaa tiedostoa ei koskaan korvata.
+async function freeFileName(dir, name) {
+  const base = stem(name), ext = name.slice(base.length);
+  for (let i = 1; i < 1000; i++) {
+    const candidate = i === 1 ? name : `${base} (${i})${ext}`;
+    try { await dir.getFileHandle(candidate); }
+    catch (err) { if (err && err.name === "NotFoundError") return candidate; throw err; }
+  }
+  throw new Error("Kansiossa on liikaa samannimisiä tiedostoja.");
+}
+
+// ----- Kaupallisen käytön vahvistus -------------------------------------
+
+function initNoncommercial() {
+  if (storageGet(NONCOMMERCIAL_KEY) === "1") {
+    // Vahvistettu aiemmin: ei kysytä uudelleen.
+    $("noncommercial").checked = true;
+    $("noncommercialRow").hidden = true;
+  }
+  $("noncommercial").addEventListener("change", () => {
+    if ($("noncommercial").checked) storageSet(NONCOMMERCIAL_KEY, "1");
+    else { try { localStorage.removeItem(NONCOMMERCIAL_KEY); } catch { /* ohitetaan */ } }
+  });
+}
+
 // ----- Muunnos ----------------------------------------------------------
 
 class Cancelled extends Error {}
 
 function setBusy(busy) {
   state.busy = busy;
-  for (const id of ["voiceFiles", "bookFile", "bookTitle", "bookAuthor", "speed",
+  for (const id of ["voiceFiles", "bookFile", "pickFolder", "reuseFolder", "bookSelect", "bookTitle", "bookAuthor", "speed",
     "sentence_pause", "paragraph_pause", "heading_pause",
     "bitrate", "workers", "spell_numbers", "noncommercial", "startBtn", "forgetVoice"]) {
     $(id).disabled = busy;
@@ -2490,7 +2646,10 @@ async function startConversion() {
   }
   if (!state.bookFile) {
     setStatus("Valitse ensin EPUB- tai TXT-kirja.", { force: true });
-    $("bookFile").focus();
+    if (!FOLDER_MODE) $("bookFile").focus();
+    else if (state.bookDir) $("bookSelect").focus();
+    else if (!$("reuseFolder").hidden) $("reuseFolder").focus();
+    else $("pickFolder").focus();
     return;
   }
   if (!$("noncommercial").checked) {
@@ -2503,22 +2662,26 @@ async function startConversion() {
     return;
   }
 
-  const suggestedName = stem(state.bookFile.name) + ".zip";
-  let writable = null, outName = suggestedName;
-  if (window.showSaveFilePicker) {
-    let handle = null;
+  // Kirja tallennetaan ilman Tallenna nimellä -ikkunaa samaan kansioon, josta
+  // kirja valittiin. Jos kansiota ei ole (Firefox, Safari), kirja ladataan
+  // selaimen Lataukset-kansioon muunnoksen lopuksi.
+  const outDir = state.bookDir;
+  let writable = null, outName = stem(state.bookFile.name) + ".zip", createdFile = false;
+  if (outDir) {
     try {
-      handle = await window.showSaveFilePicker({
-        suggestedName,
-        types: [{ description: "ZIP-tiedosto", accept: { "application/zip": [".zip"] } }],
-      });
-    } catch (err) {
-      if (err && err.name === "AbortError") return;
-      handle = null;
-    }
-    if (handle) {
+      if (await outDir.queryPermission(folderPermission) !== "granted"
+        && await outDir.requestPermission(folderPermission) !== "granted") {
+        setStatus("Kirjan kansioon ei saatu tallennuslupaa. Salli kansion muokkaus ja aloita muunnos uudelleen.", { force: true });
+        return;
+      }
+      outName = await freeFileName(outDir, outName);
+      const handle = await outDir.getFileHandle(outName, { create: true });
+      createdFile = true;
       writable = await handle.createWritable();
-      outName = handle.name;
+    } catch (err) {
+      if (createdFile) { try { await outDir.removeEntry(outName); } catch { /* ohitetaan */ } }
+      setStatus("Tallennus kirjan kansioon ei onnistunut: " + ((err && err.message) || err), { force: true });
+      return;
     }
   }
 
@@ -2695,10 +2858,14 @@ async function startConversion() {
       downloadUrl = URL.createObjectURL(new Blob(zipChunks, { type: "application/zip" }));
     }
     setProgress(100);
-    finishedOk(outName, voice.name, sectionFiles.length, elapsedTotal, downloadUrl);
+    finishedOk(outName, outDir ? outDir.name : null, voice.name, sectionFiles.length, elapsedTotal, downloadUrl);
   } catch (err) {
     if (pool) pool.terminate();
-    if (writable) { try { await writable.abort(); } catch { /* ohitetaan */ } }
+    if (writable) {
+      try { await writable.abort(); } catch { /* ohitetaan */ }
+      // Keskeneräistä tai tyhjää ZIP-tiedostoa ei jätetä kirjan kansioon.
+      if (outDir) { try { await outDir.removeEntry(outName); } catch { /* ohitetaan */ } }
+    }
     if (err instanceof Cancelled || state.cancelled) finishedCancelled();
     else finishedError(err);
   } finally {
@@ -2721,7 +2888,7 @@ function el(tag, text, attrs = {}) {
   return e;
 }
 
-function finishedOk(outName, voiceName, sectionCount, totalTime, downloadUrl) {
+function finishedOk(outName, folderName, voiceName, sectionCount, totalTime, downloadUrl) {
   setBusy(false);
   state.lastAnnounceText = "";
   setStatus(`Muunnos valmis. ${sectionCount} osaa, kesto ${C.hms(totalTime)}.`);
@@ -2734,7 +2901,9 @@ function finishedOk(outName, voiceName, sectionCount, totalTime, downloadUrl) {
     nodes.push(el("p", "Selaimesi ei tue suoraa tallennusta, joten kirja ladataan selaimen Lataukset-kansioon. Jos lataus ei alkanut itsestään, käytä tätä linkkiä:"), a);
     setTimeout(() => a.click(), 300);
   } else {
-    nodes.push(el("p", `DAISY 2.02 -kirja tallennettiin ZIP-tiedostoon ${outName}.`));
+    nodes.push(el("p", folderName
+      ? `DAISY 2.02 -kirja tallennettiin kansioon ${folderName} nimellä ${outName}.`
+      : `DAISY 2.02 -kirja tallennettiin ZIP-tiedostoon ${outName}.`));
   }
   showResult(nodes);
 }
@@ -2768,8 +2937,13 @@ function init() {
   initSettings();
   initLexicon();
   initVoice();
+  initNoncommercial();
+  initBookFolder();
   $("voiceFiles").addEventListener("change", onVoiceFiles);
   $("bookFile").addEventListener("change", onBookChosen);
+  $("pickFolder").addEventListener("click", onPickFolder);
+  $("reuseFolder").addEventListener("click", onReuseFolder);
+  $("bookSelect").addEventListener("change", onBookSelected);
   $("startBtn").addEventListener("click", startConversion);
   $("cancelBtn").addEventListener("click", () => {
     state.cancelled = true;
