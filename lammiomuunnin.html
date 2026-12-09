@@ -103,7 +103,7 @@
 <div class="row">
   <label for="voiceFiles">Valitse Ville-ääni (kaksi tiedostoa: .onnx ja .onnx.json)</label>
   <input type="file" id="voiceFiles" accept=".onnx,.json" multiple>
-  <p class="note">Valitse molemmat tiedostot kerralla pitämällä Ctrl-näppäintä pohjassa (Macissa Cmd). Valittu ääni tallennetaan tähän selaimeen, joten sitä ei tarvitse valita uudelleen.</p>
+  <p class="note">Voit valita molemmat tiedostot kerralla pitämällä Ctrl-näppäintä pohjassa (Macissa Cmd) tai valita ne yksi kerrallaan eri kertoina. Muunnin muistaa jo valitun tiedoston ja kertoo, kumpi vielä puuttuu. Valittu ääni tallennetaan tähän selaimeen, joten sitä ei tarvitse valita uudelleen.</p>
 </div>
 <button type="button" class="secondary" id="forgetVoice" hidden>Poista tallennettu ääni selaimesta</button>
 
@@ -1692,6 +1692,7 @@ const $ = id => document.getElementById(id);
 
 const state = {
   voice: null,        // { name, config, model?: ArrayBuffer, modelUrl?: string, stored: bool }
+  voicePart: null,    // vain toinen äänen tiedosto valittu: { name?, config?, model?, stored: bool }
   bookFile: null,
   bookDir: null,      // kansio, josta kirja valittiin (FileSystemDirectoryHandle)
   busy: false,
@@ -1925,15 +1926,30 @@ function checkVoiceConfig(config) {
   }
 }
 
+// Kertoo, kumpi äänen tiedostoista puuttuu, kun vain toinen on valittu.
+function missingVoicePartText(p) {
+  if (p.config && !p.model) {
+    return `asetustiedosto on valittu, mutta äänitiedosto puuttuu. Valitse vielä äänitiedosto ${VOICE_BASENAME}.onnx (noin 64 megatavua).`;
+  }
+  if (p.model && !p.config) {
+    return `äänitiedosto on valittu, mutta asetustiedosto puuttuu. Valitse vielä asetustiedosto ${VOICE_BASENAME}.onnx.json (noin 5 kilotavua).`;
+  }
+  return "";
+}
+
 function showVoice() {
   const v = state.voice;
+  const p = state.voicePart;
   let text;
-  if (!v) text = "Ääni: ei valittu. Valitse Ville-äänen tiedostot alta.";
+  if (!v && p && (p.config || p.model)) {
+    text = "Ääni: " + missingVoicePartText(p) + (p.stored ? " Valittu tiedosto on tallennettu tähän selaimeen." : "");
+  }
+  else if (!v) text = "Ääni: ei valittu. Valitse Ville-äänen tiedostot alta.";
   else if (v.stored) text = `Ääni: ${v.name} (tallennettu tähän selaimeen).`;
   else if (v.modelUrl) text = `Ääni: ${v.name} (ladataan internetistä, kun muunnos aloitetaan ensimmäisen kerran, noin 64 megatavua).`;
   else text = `Ääni: ${v.name}.`;
   $("voiceInfo").textContent = text;
-  $("forgetVoice").hidden = !(v && v.stored);
+  $("forgetVoice").hidden = !((v && v.stored) || (!v && p && p.stored));
 }
 
 async function initVoice() {
@@ -1941,8 +1957,17 @@ async function initVoice() {
     const stored = await idbGet("voice");
     if (stored && stored.config && stored.model) {
       state.voice = { name: stored.name, config: stored.config, model: stored.model, stored: true };
+      state.voicePart = null;
       showVoice();
       return;
+    }
+  } catch { /* tallennus ei käytössä */ }
+
+  // Aiemmin on voitu valita vain toinen äänen tiedostoista.
+  try {
+    const part = await idbGet("voicePart");
+    if (part && (part.config || part.model)) {
+      state.voicePart = { name: part.name, config: part.config, model: part.model, stored: true };
     }
   } catch { /* tallennus ei käytössä */ }
 
@@ -1952,26 +1977,63 @@ async function initVoice() {
 }
 
 async function onVoiceFiles() {
-  const files = [...$("voiceFiles").files];
+  const input = $("voiceFiles");
+  const files = [...input.files];
+  // Tyhjennetään valinta, jotta saman tiedoston voi valita uudelleen.
+  input.value = "";
+  if (!files.length) return;
   const onnx = files.find(f => f.name.toLowerCase().endsWith(".onnx"));
   const json = files.find(f => f.name.toLowerCase().endsWith(".json"));
-  if (!onnx || !json) {
-    setStatus("Valitse molemmat äänen tiedostot: malli (.onnx) ja asetustiedosto (.onnx.json).", { force: true });
+  if (!onnx && !json) {
+    setStatus("Valitut tiedostot eivät ole äänen tiedostoja. Valitse äänitiedosto (.onnx) tai asetustiedosto (.onnx.json).", { force: true });
     return;
   }
   try {
-    const config = JSON.parse(decodeText(new Uint8Array(await json.arrayBuffer())));
-    checkVoiceConfig(config);
-    const model = await onnx.arrayBuffer();
-    const name = stem(onnx.name);
-    let stored = false;
-    try { await idbPut("voice", { name, config, model }); stored = true; } catch { stored = false; }
-    state.voice = { name, config, model, stored };
-    showVoice();
+    // Aloitetaan siitä, mitä on jo valittu: koko ääni tai sen toinen puolikas.
+    const prev = state.voice || state.voicePart || {};
+    const parts = { name: prev.name, config: prev.config, model: prev.model };
+    const added = [];
+    if (json) {
+      const config = JSON.parse(decodeText(new Uint8Array(await json.arrayBuffer())));
+      checkVoiceConfig(config);
+      parts.config = config;
+      added.push("asetustiedosto");
+    }
+    if (onnx) {
+      const model = await onnx.arrayBuffer();
+      // Keskeneräinen lataus tai Google Driven virhesivu ei kelpaa malliksi.
+      if (model.byteLength < 1000000 || new Uint8Array(model, 0, 1)[0] === 0x3C) {
+        throw new Error(`${onnx.name} ei ole kelvollinen äänitiedosto. Se voi olla keskeneräinen lataus. Lataa äänitiedosto uudelleen.`);
+      }
+      parts.model = model;
+      parts.name = stem(onnx.name);
+      added.push("äänitiedosto");
+    }
+    const addedText = added.join(" ja ");
     state.lastAnnounceText = "";
-    setStatus(stored ? `Ääni ${name} valittu ja tallennettu selaimeen.`
-      : `Ääni ${name} valittu. Selain ei salli tallentamista, joten ääni pitää valita uudelleen, kun sivu avataan seuraavan kerran.`,
-      { force: true });
+
+    if (parts.config && parts.model) {
+      const name = parts.name || VOICE_BASENAME;
+      let stored = false;
+      try { await idbPut("voice", { name, config: parts.config, model: parts.model }); stored = true; } catch { stored = false; }
+      try { await idbDelete("voicePart"); } catch { /* ohitetaan */ }
+      state.voice = { name, config: parts.config, model: parts.model, stored };
+      state.voicePart = null;
+      showVoice();
+      setStatus(stored ? `Ääni ${name} valmis: molemmat tiedostot on valittu ja tallennettu selaimeen.`
+        : `Ääni ${name} valmis. Selain ei salli tallentamista, joten ääni pitää valita uudelleen, kun sivu avataan seuraavan kerran.`,
+        { force: true });
+      return;
+    }
+
+    // Vain toinen tiedosto on valittu. Tallennetaan se odottamaan toista.
+    let stored = false;
+    try { await idbPut("voicePart", { name: parts.name, config: parts.config, model: parts.model }); stored = true; } catch { stored = false; }
+    state.voice = null;
+    state.voicePart = { ...parts, stored };
+    showVoice();
+    const capAdded = addedText.charAt(0).toUpperCase() + addedText.slice(1);
+    setStatus(`${capAdded} valittu${stored ? " ja tallennettu selaimeen" : ""}. Ääni ei ole vielä valmis: ` + missingVoicePartText(parts), { force: true });
   } catch (err) {
     setStatus("Äänen lataus epäonnistui: " + (err.message || err), { force: true });
   }
@@ -2640,7 +2702,9 @@ class SectionEncoder {
 async function startConversion() {
   if (state.busy) return;
   if (!state.voice) {
-    setStatus("Valitse ensin Ville-äänen tiedostot.", { force: true });
+    const p = state.voicePart;
+    setStatus(p && (p.config || p.model) ? "Ääni ei ole vielä valmis: " + missingVoicePartText(p)
+      : "Valitse ensin Ville-äänen tiedostot.", { force: true });
     $("voiceFiles").focus();
     return;
   }
@@ -2952,7 +3016,9 @@ function init() {
   });
   $("forgetVoice").addEventListener("click", async () => {
     try { await idbDelete("voice"); } catch { /* ohitetaan */ }
+    try { await idbDelete("voicePart"); } catch { /* ohitetaan */ }
     state.voice = null;
+    state.voicePart = null;
     await initVoice();
     setStatus("Tallennettu ääni poistettiin selaimesta.", { force: true });
     $("voiceFiles").focus();
