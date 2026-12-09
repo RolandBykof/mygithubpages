@@ -2,7 +2,7 @@
 <html lang="fi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hanoin torni - Saavutettava versio</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Nunito:wght@400;700;900&display=swap');
@@ -10,21 +10,20 @@
   :root {
     --bg: #0d0d14;
     --surface: #16161f;
-    --border: #2a2a3a;
+    /* Kontrastit (WCAG 2.2 AA): --muted vähintään 6,8:1 ja --border vähintään 3,7:1
+       taustoja vasten, laattojen numerot vähintään 5,2:1. */
+    --border: #70708a;
     --accent: #f7c948;
-    --accent2: #e05c5c;
-    --green: #5cb87a;
     --text: #e8e8f0;
-    --muted: #5a5a72;
-    --t1: #e05c5c;
-    --t2: #e0854a;
+    --muted: #a0a0b8;
+    --focus: #ffffff;
+    --t1: #c0392b;
+    --t2: #b04a00;
     --t3: #d4b840;
-    --t4: #5cb87a;
-    --t5: #4a9de0;
-    --t6: #8b5ce0;
+    --t4: #2a7a48;
+    --t5: #1c6bb0;
+    --t6: #7340c8;
     --t7: #556070;
-    --selected-glow: 0 0 0 3px #f7c948, 0 0 20px rgba(247,201,72,0.4);
-    --focus-ring: 0 0 0 3px #f7c948;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -55,7 +54,11 @@
     margin-bottom: 4px;
   }
 
-  #moves-display { font-size: 0.82em; color: var(--muted); font-family: 'Space Mono', monospace; }
+  /* Fokus: valkoinen ääriviiva, joka erottuu valinnan keltaisesta reunasta
+     ja näkyy myös Windowsin suuressa kontrastissa. */
+  button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+  #moves-display { font-size: 0.95em; color: var(--muted); font-family: 'Space Mono', monospace; }
   #moves-display span { color: var(--text); font-weight: 700; }
 
   #mode-toggle {
@@ -71,23 +74,27 @@
     border-radius: 10px;
     color: var(--muted);
     font-family: 'Nunito', sans-serif;
-    font-size: 0.82em; font-weight: 700;
+    font-size: 0.95em; font-weight: 700;
     cursor: pointer;
     transition: border-color 0.15s, color 0.15s;
   }
-  .mode-btn:focus { outline: none; box-shadow: var(--focus-ring); }
-  .mode-btn.active { border-color: var(--accent); color: var(--accent); background: #1c1a0d; }
+  /* Valittu tila: väri, paksumpi reuna ja valintamerkki (ei pelkkä väri). */
+  .mode-btn.active {
+    border: 3px solid var(--accent); color: var(--accent); background: #1c1a0d;
+    padding: 9px 7px;
+  }
+  .mode-btn.active::before { content: "✓ "; content: "✓ " / ""; }
 
   #instructions {
     background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-    padding: 10px 14px; font-size: 0.8em; color: var(--muted); line-height: 1.5;
+    padding: 10px 14px; font-size: 0.95em; color: var(--muted); line-height: 1.5;
     margin-bottom: 12px; width: 100%; max-width: 420px;
   }
   #instructions strong { color: var(--text); }
 
   #status-box {
     background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-    padding: 10px 14px; font-size: 0.86em; color: var(--text); text-align: center;
+    padding: 10px 14px; font-size: 1em; color: var(--text); text-align: center;
     min-height: 42px; display: flex; align-items: center; justify-content: center;
     width: 100%; max-width: 420px; margin-bottom: 14px;
   }
@@ -107,14 +114,19 @@
     transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
     -webkit-tap-highlight-color: transparent;
   }
-  .peg-button:focus { outline: none; box-shadow: var(--focus-ring); }
+  /* Valittu piikki: paksu keltainen reuna, sävytetty tausta ja näkyvä VALITTU-merkintä. */
   .peg-button.selected {
-    border-color: var(--accent); background: #1a1a20;
-    box-shadow: var(--selected-glow);
+    border: 4px solid var(--accent); background: #2a2510;
+    padding: 8px 4px 12px;
+  }
+  .peg-selected-badge {
+    font-family: 'Space Mono', monospace; font-size: 0.8em; font-weight: 700;
+    color: #1a1a1a; background: var(--accent);
+    border-radius: 4px; padding: 1px 6px; margin-bottom: 4px;
   }
 
   .peg-name {
-    font-family: 'Space Mono', monospace; font-size: 0.62em; color: var(--muted);
+    font-family: 'Space Mono', monospace; font-size: 0.85em; color: var(--muted);
     letter-spacing: 0.08em; margin-bottom: 6px; text-transform: uppercase;
   }
   .peg-rod {
@@ -124,9 +136,9 @@
 
   .tile {
     width: 90%; max-width: 80px; padding: 7px 4px; border-radius: 7px;
-    text-align: center; font-weight: 900; font-size: 1.05em; color: #fff;
+    text-align: center; font-weight: 900; font-size: 1.1em; color: #fff;
     position: relative; z-index: 1;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+    border: 2px solid #c8c8d8;
     box-shadow: 0 2px 4px rgba(0,0,0,0.4);
   }
   .tile-1 { background: var(--t1); }
@@ -143,6 +155,13 @@
     background: var(--surface); border: 2px solid var(--border); border-radius: 10px;
     color: var(--text); font-family: 'Nunito', sans-serif; font-size: 0.9em; font-weight: 700;
     cursor: pointer;
+  }
+
+  @media (forced-colors: active) {
+    .tile { border-color: CanvasText; }
+    .peg-button.selected { border-color: Highlight; }
+    .peg-selected-badge { color: HighlightText; background: Highlight; forced-color-adjust: none; }
+    .mode-btn.active { border-color: Highlight; }
   }
 </style>
 </head>
@@ -249,6 +268,7 @@
 
     const rodH = Math.max(40, 30 + peg.length * 28);
     let html = `<div class="peg-name" aria-hidden="true">${NAMES_SHORT[i]}</div>`;
+    if (isSel) html += `<div class="peg-selected-badge" aria-hidden="true">VALITTU</div>`;
     html += `<div class="peg-rod" style="height: ${rodH}px;"></div>`;
 
     // Piirretään laatat (visuaalinen esitys)
@@ -311,19 +331,19 @@
     document.getElementById(`peg-${i}`).addEventListener('click', () => handlePeg(i));
   }
 
-  document.getElementById('btn-classic').addEventListener('click', () => {
-    randomMode = false;
-    document.getElementById('btn-classic').classList.add('active');
-    document.getElementById('btn-random').classList.remove('active');
-    init(false);
-  });
+  function setMode(useRandom) {
+    randomMode = useRandom;
+    const classic = document.getElementById('btn-classic');
+    const random = document.getElementById('btn-random');
+    classic.classList.toggle('active', !useRandom);
+    random.classList.toggle('active', useRandom);
+    classic.setAttribute('aria-pressed', String(!useRandom));
+    random.setAttribute('aria-pressed', String(useRandom));
+    init(useRandom);
+  }
 
-  document.getElementById('btn-random').addEventListener('click', () => {
-    randomMode = true;
-    document.getElementById('btn-random').classList.add('active');
-    document.getElementById('btn-classic').classList.remove('active');
-    init(true);
-  });
+  document.getElementById('btn-classic').addEventListener('click', () => setMode(false));
+  document.getElementById('btn-random').addEventListener('click', () => setMode(true));
 
   document.getElementById('restart').addEventListener('click', resetToStart);
   document.getElementById('new-game').addEventListener('click', () => init(randomMode));
