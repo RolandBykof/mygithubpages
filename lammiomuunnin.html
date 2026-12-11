@@ -1282,6 +1282,24 @@ function sectionsFromRaw(rawSections) {
   });
 }
 
+// DAISY 2.02: NCC:n ensimmäinen otsikko on h1 class="title" ja sisältää kirjan
+// nimen. Lisätään kirjan alkuun nimiösivu (nimi ja tekijä), ellei ensimmäinen
+// osa ole jo kirjan nimen mukainen.
+function withTitleSection(sections, title, author) {
+  title = collapse(title || "");
+  if (!title) return sections;
+  const first = sections[0];
+  if (first && first.level === 1 && collapse(first.title).toLowerCase() === title.toLowerCase()) {
+    first.isTitle = true;
+    return sections;
+  }
+  const section = { title, level: 1, isTitle: true,
+    blocks: [{ kind: "heading", level: 1, sentences: [title] }] };
+  const by = collapse(author || "");
+  if (by) section.blocks.push({ kind: "para", level: 0, docauthor: true, sentences: [by] });
+  return [section, ...sections];
+}
+
 function sentenceCount(section) {
   return section.blocks.reduce((n, b) => n + b.sentences.length, 0);
 }
@@ -1501,15 +1519,16 @@ function textDocument(section, book, ids, identifier) {
     "<body>",
   ];
   let k = 0;
-  for (const block of section.blocks) {
+  section.blocks.forEach((block, b) => {
     if (block.kind === "heading") {
       const tag = `h${block.level}`;
-      lines.push(`<${tag} id="${ids[k++]}">${esc(block.sentences[0])}</${tag}>`);
+      const cls = section.isTitle && b === 0 ? ' class="title"' : "";
+      lines.push(`<${tag}${cls} id="${ids[k++]}">${esc(block.sentences[0])}</${tag}>`);
     } else {
       const spans = block.sentences.map(s => `<span id="${ids[k++]}">${esc(s)}</span>`);
-      lines.push("<p>" + spans.join(" ") + "</p>");
+      lines.push((block.docauthor ? '<p class="docauthor">' : "<p>") + spans.join(" ") + "</p>");
     }
-  }
+  });
   lines.push("</body>", "</html>");
   return lines.join("\n") + "\n";
 }
@@ -1552,7 +1571,7 @@ function localIsoDate() {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1, 2)}-${pad(d.getDate(), 2)}`;
 }
 
-function nccDocument(book, sectionFiles, identifier, narrator, totalTime, fileCount) {
+function nccDocument(book, sectionFiles, identifier, narrator, totalTime, fileCount, kByteSize = 0) {
   const depth = sectionFiles.length ? Math.max(...sectionFiles.map(s => s.level)) : 1;
   const today = localIsoDate();
   const lines = [
@@ -1580,6 +1599,10 @@ function nccDocument(book, sectionFiles, identifier, narrator, totalTime, fileCo
     '<meta name="ncc:pageFront" content="0" />',
     '<meta name="ncc:pageSpecial" content="0" />',
     '<meta name="ncc:maxPageNormal" content="0" />',
+    '<meta name="ncc:footnotes" content="0" />',
+    '<meta name="ncc:sidebars" content="0" />',
+    '<meta name="ncc:prodNotes" content="0" />',
+    `<meta name="ncc:kByteSize" content="${kByteSize}" />`,
     `<meta name="ncc:narrator" content="${esc(narrator)}" />`,
     `<meta name="ncc:producedDate" content="${today}" />`,
     `<meta name="ncc:generator" content="${esc(GENERATOR)}" />`,
@@ -1591,7 +1614,7 @@ function nccDocument(book, sectionFiles, identifier, narrator, totalTime, fileCo
   sectionFiles.forEach((section, i) => {
     const number = i + 1;
     const tag = `h${section.level}`;
-    const classAttr = number === 1 ? ' class="title"' : "";
+    const classAttr = number === 1 && section.isTitle ? ' class="title"' : "";
     lines.push(`<${tag}${classAttr} id="ncc${pad(number, 4)}"><a href="${section.smilFile}#${section.firstParId}">${esc(section.title)}</a></${tag}>`);
   });
   lines.push("</body>", "</html>");
@@ -1646,7 +1669,7 @@ return {
   normalizeFinnishText, phonemize, n2w, normalizeNumbersFi,
   cleanText, collapse, splitSentences, hasSpeakableContent,
   LEXICON_HEADER, parseLexiconLine, readLexicon, lexiconWithEntry, Lexicon,
-  normalizeLevels, sectionsFromRaw, sentenceCount, splitLongSections,
+  normalizeLevels, sectionsFromRaw, sentenceCount, splitLongSections, withTitleSection,
   segmentLammioTxt, parseTxt, txtChapterParagraphs,
   pad, hms, esc, textDocument, smilDocument, nccDocument, safeSlug,
   audioToInt16, phonemeIds,
@@ -2769,7 +2792,7 @@ async function startConversion() {
     const book = await loadBook(state.bookFile);
     if (opts.title) book.title = opts.title;
     book.author = opts.author || book.author;
-    const sections = book.sections;
+    const sections = C.withTitleSection(book.sections, book.title, book.author);
     const totalSentences = sections.reduce((n, s) => n + C.sentenceCount(s), 0);
     if (!totalSentences) throw new Error("Kirjasta ei löytynyt luettavaa tekstiä.");
     setStatus(`Löytyi ${sections.length} otsikkoa ja ${totalSentences} virkettä.`);
@@ -2800,7 +2823,9 @@ async function startConversion() {
       if (writable) writeChain = writeChain.then(() => writable.write(chunk));
       else zipChunks.push(chunk);
     });
+    let totalBytes = 0;
     const addFile = (name, data, compress) => {
+      totalBytes += data.length;
       const entry = compress ? new fflate.ZipDeflate(`${rootName}/${name}`, { level: 6 })
         : new fflate.ZipPassThrough(`${rootName}/${name}`);
       zip.add(entry);
@@ -2879,7 +2904,7 @@ async function startConversion() {
           if (current.timings.length) current.timings[0] = [0, current.timings[0][1]];
           const duration = current.enc.position();
           const files = {
-            index, title: op.section.title, level: op.section.level,
+            index, title: op.section.title, level: op.section.level, isTitle: !!op.section.isTitle,
             textFile: `tx${C.pad(index, 4)}.htm`, smilFile: `sp${C.pad(index, 4)}.smil`,
             audioFile: `au${C.pad(index, 4)}.mp3`, duration,
             firstParId: `par${C.pad(index, 4)}0001`,
@@ -2905,8 +2930,11 @@ async function startConversion() {
     for (const s of sectionFiles) {
       addFile(s.files.smilFile, encoder.encode(C.smilDocument(s.files, s.ids, s.timings, identifier, s.elapsedBefore, book.title)), true);
     }
-    addFile("ncc.html", encoder.encode(C.nccDocument(book, sectionFiles.map(s => s.files), identifier,
-      voice.name, elapsedTotal, fileCount)), true);
+    // ncc:kByteSize on koko kirjan koko kilotavuina NCC mukaan lukien.
+    const nccFor = kb => encoder.encode(C.nccDocument(book, sectionFiles.map(s => s.files), identifier,
+      voice.name, elapsedTotal, fileCount, kb));
+    const nccBytes = nccFor(Math.ceil((totalBytes + nccFor(0).length + 16) / 1024));
+    addFile("ncc.html", nccBytes, true);
 
     setStatus("Pakataan äänikirjaa ZIP-tiedostoksi.");
     setProgress(96);
